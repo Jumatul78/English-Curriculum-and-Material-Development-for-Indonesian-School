@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bab 2 - Landasan Pengembangan Kurikulum Bahasa Inggris</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+    color: #e8eef3;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 30px 20px; }
+
+  /* HEADER */
+  .bab-header {
+    text-align: center;
+    padding: 40px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 40px;
+  }
+  .bab-header .breadcrumb {
+    font-size: 0.85rem;
+    color: #b0c4d4;
+    margin-bottom: 15px;
+  }
+  .bab-header .breadcrumb a {
+    color: #ffc107;
+    text-decoration: none;
+  }
+  .bab-header .breadcrumb a:hover { text-decoration: underline; }
+  .bab-header .tag {
+    display: inline-block;
+    background: rgba(255,193,7,0.15);
+    color: #ffc107;
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+  .bab-header h1 {
+    font-size: 2rem;
+    background: linear-gradient(90deg, #ffc107, #ff9800);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+  }
+  .bab-header .chapter-num {
+    font-size: 0.95rem;
+    color: #b0c4d4;
+    letter-spacing: 3px;
+  }
+
+  /* MATERI */
+  .materi-section {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 35px;
+    margin-bottom: 30px;
+  }
+  .materi-section h2 {
+    color: #ffc107;
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid rgba(255,193,7,0.3);
+  }
+  .materi-section h3 {
+    color: #ffc107;
+    font-size: 1.15rem;
+    margin: 20px 0 10px;
+  }
+  .materi-section p {
+    color: #cfd8dc;
+    margin-bottom: 12px;
+    text-align: justify;
+  }
+  .materi-section ul, .materi-section ol {
+    margin: 10px 0 15px 25px;
+    color: #cfd8dc;
+  }
+  .materi-section li { margin-bottom: 8px; }
+  .materi-section strong { color: #ffc107; }
+
+  .highlight-box {
+    background: rgba(255,193,7,0.08);
+    border-left: 4px solid #ffc107;
+    padding: 18px 22px;
+    border-radius: 8px;
+    margin: 20px 0;
+    font-style: italic;
+    color: #e0e0e0;
+  }
+  .highlight-box cite {
+    display: block;
+    margin-top: 8px;
+    color: #ffc107;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  .info-box {
+    background: rgba(79,195,247,0.08);
+    border-left: 4px solid #4fc3f7;
+    padding: 18px 22px;
+    border-radius: 8px;
+    margin: 20px 0;
+    color: #e0e0e0;
+  }
+  .info-box strong { color: #4fc3f7; }
+
+  .nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 40px 0;
+    flex-wrap: wrap;
+  }
+  .nav-btn {
+    flex: 1;
+    min-width: 200px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,193,7,0.3);
+    color: #ffc107;
+    padding: 15px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.3s;
+    font-weight: 600;
+  }
+  .nav-btn:hover {
+    background: rgba(255,193,7,0.15);
+    transform: translateY(-2px);
+  }
+  .nav-btn.primary {
+    background: linear-gradient(90deg, #ffc107, #ff9800);
+    color: #0f2027;
+    border: none;
+  }
+  .nav-btn.quiz-btn {
+    background: rgba(79,195,247,0.15);
+    border-color: #4fc3f7;
+    color: #4fc3f7;
+  }
+  .nav-btn.quiz-btn:hover {
+    background: rgba(79,195,247,0.25);
+  }
+
+  footer {
+    text-align: center;
+    padding: 30px 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    color: #90a4ae;
+    font-size: 0.9rem;
+    margin-top: 40px;
+  }
+  footer strong { color: #ffc107; }
+
+  @media (max-width: 600px) {
+    .bab-header h1 { font-size: 1.5rem; }
+    .materi-section { padding: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <header class="bab-header">
+    <div class="breadcrumb">
+      <a href="index.html">🏠 Beranda</a> / <a href="1.html">Bab 1</a> / Bab 2
+    </div>
+    <span class="tag">✧ BAB 2 ✧</span>
+    <h1>Landasan Pengembangan Kurikulum Bahasa Inggris</h1>
+    <p class="chapter-num">ENGLISH CURRICULUM AND MATERIAL DEVELOPMENT</p>
+  </header>
+
+  <!-- TUJUAN PEMBELAJARAN -->
+  <section class="materi-section">
+    <h2>🎯 Capaian Pembelajaran</h2>
+    <p>Setelah mempelajari bab ini, mahasiswa diharapkan mampu:</p>
+    <ol>
+      <li>Menjelaskan landasan filosofis yang mendasari pengembangan kurikulum bahasa Inggris.</li>
+      <li>Mendeskripsikan landasan psikologis dalam pengembangan kurikulum dan materi ajar.</li>
+      <li>Mengidentifikasi landasan sosial-budaya dalam konteks pendidikan bahasa Inggris di Indonesia.</li>
+      <li>Menjelaskan landasan ilmiah dan perkembangan teori pembelajaran bahasa.</li>
+      <li>Menganalisis relevansi berbagai landasan dalam pengembangan kurikulum bahasa Inggris.</li>
+    </ol>
+  </section>
+
+  <!-- MATERI 2.1 -->
+  <section class="materi-section">
+    <h2>2.1 Landasan Filosofis</h2>
+    <p>Landasan filosofis merupakan dasar pemikiran yang menentukan arah dan tujuan pendidikan secara keseluruhan. Dalam pengembangan kurikulum bahasa Inggris, terdapat tiga aliran filsafat utama yang memengaruhinya:</p>
+
+    <h3>a. Perennialisme</h3>
+    <p>Perennialisme menekankan pada nilai-nilai universal dan kebenaran abadi. Dalam konteks kurikulum bahasa Inggris, pendekatan ini cenderung menekankan pada penguasaan struktur bahasa, tata bahasa, dan karya sastra klasik sebagai sarana pembentukan intelektual.</p>
+
+    <h3>b. Esensialisme</h3>
+    <p>Esensialisme berfokus pada keterampilan dan pengetahuan esensial yang harus dimiliki oleh peserta didik. Kurikulum bahasa Inggris yang didasari esensialisme menekankan pada penguasaan kompetensi dasar yang diperlukan untuk berkomunikasi secara efektif.</p>
+
+    <h3>c. Progresivisme</h3>
+    <p>Progresivisme berpusat pada pengalaman belajar peserta didik. Kurikulum bahasa Inggris yang progresif menekankan pada pembelajaran kontekstual, <em>student-centered</em>, dan pengembangan kemampuan komunikatif dalam situasi nyata.</p>
+
+    <div class="highlight-box">
+      "Philosophy is the foundation of education; curriculum is the vehicle through which philosophy is realized."
+      <cite>— Ornstein & Hunkins (2018)</cite>
+    </div>
+
+    <p>Di Indonesia, Kurikulum Merdeka mencerminkan perpaduan antara esensialisme dan progresivisme, dengan tetap memperhatikan nilai-nilai filosofis bangsa yang tercermin dalam Pancasila.</p>
+  </section>
+
+  <!-- MATERI 2.2 -->
+  <section class="materi-section">
+    <h2>2.2 Landasan Psikologis</h2>
+    <p>Landasan psikologis berkaitan dengan teori-teori belajar yang memengaruhi bagaimana kurikulum dan materi ajar dirancang. Beberapa teori psikologis yang relevan adalah:</p>
+
+    <h3>a. Behaviorisme</h3>
+    <p>Teori ini menekankan pada stimulus-respons dan penguatan (<em>reinforcement</em>). Dalam pengembangan materi ajar, pendekatan behavioris tercermin dalam latihan-latihan terstruktur, drill, dan repetisi untuk membentuk kebiasaan berbahasa.</p>
+
+    <h3>b. Kognitivisme</h3>
+    <p>Teori kognitif menekankan pada proses mental dalam pembelajaran, seperti pemahaman, ingatan, dan pemecahan masalah. Kurikulum berbasis kognitivisme mendorong peserta didik untuk memahami aturan bahasa dan menggunakan strategi belajar yang efektif.</p>
+
+    <h3>c. Konstruktivisme</h3>
+    <p>Konstruktivisme berkeyakinan bahwa pengetahuan dibangun secara aktif oleh peserta didik melalui interaksi dengan lingkungan. Pendekatan ini melahirkan metode pembelajaran seperti <em>task-based learning</em>, <em>project-based learning</em>, dan <em>discovery learning</em>.</p>
+
+    <h3>d. Humanisme</h3>
+    <p>Teori humanis menekankan pada aspek afektif dan pengembangan potensi individu secara utuh. Dalam pengembangan materi ajar, aspek ini tercermin dalam pemberian motivasi, kepercayaan diri, dan pengurangan <em>anxiety</em> dalam belajar bahasa.</p>
+
+    <div class="info-box">
+      <strong>💡 Catatan Penting:</strong> Perkembangan terkini dalam psikologi pembelajaran bahasa menekankan pada pendekatan <em>sociocognitive</em> yang mengintegrasikan aspek sosial dan kognitif dalam proses pembelajaran bahasa.
+    </div>
+  </section>
+
+  <!-- MATERI 2.3 -->
+  <section class="materi-section">
+    <h2>2.3 Landasan Sosial-Budaya</h2>
+    <p>Landasan sosial-budaya mempertimbangkan konteks masyarakat dan budaya di mana pendidikan bahasa Inggris berlangsung. Beberapa aspek penting dalam landasan ini adalah:</p>
+
+    <ul>
+      <li><strong>Konteks sosial masyarakat</strong>: Bagaimana bahasa Inggris digunakan dalam masyarakat Indonesia (EFL context).</li>
+      <li><strong>Keragaman budaya</strong>: Materi ajar harus sensitif terhadap keragaman budaya dan menghindari stereotip.</li>
+      <li><strong>Nilai-nilai lokal</strong>: Integrasi kearifan lokal dalam materi ajar bahasa Inggris.</li>
+      <li><strong>Globalisasi</strong>: Kebutuhan untuk mempersiapkan peserta didik menghadapi tantangan global.</li>
+      <li><strong>Peran bahasa Inggris</strong>: Sebagai bahasa internasional yang digunakan dalam berbagai bidang.</li>
+    </ul>
+
+    <p>Dalam konteks Indonesia, landasan sosial-budaya sangat penting karena:</p>
+    <ul>
+      <li>Indonesia memiliki lebih dari 700 bahasa daerah yang memengaruhi proses belajar bahasa Inggris.</li>
+      <li>Materi ajar harus mencerminkan nilai-nilai Profil Pelajar Pancasila.</li>
+      <li>Pembelajaran bahasa Inggris harus relevan dengan kebutuhan dan konteks lokal peserta didik.</li>
+    </ul>
+
+    <div class="highlight-box">
+      "Language curriculum must be rooted in the social and cultural context of the learners, otherwise it becomes irrelevant and meaningless."
+      <cite>— Kumaravadivelu (2006)</cite>
+    </div>
+  </section>
+
+  <!-- MATERI 2.4 -->
+  <section class="materi-section">
+    <h2>2.4 Landasan Ilmiah dan Perkembangan Teori Pembelajaran Bahasa</h2>
+    <p>Landasan ilmiah berkaitan dengan perkembangan teori dan penelitian dalam bidang pengajaran bahasa. Beberapa perkembangan penting yang memengaruhi kurikulum bahasa Inggris adalah:</p>
+
+    <h3>a. Teori Pemerolehan Bahasa (Language Acquisition)</h3>
+    <p>Teori ini membahas bagaimana manusia memperoleh kemampuan berbahasa, baik bahasa pertama maupun bahasa kedua. Kontribusi penting datang dari Krashen dengan teori <em>Monitor Model</em> dan hipotesis <em>Input Hypothesis</em>.</p>
+
+    <h3>b. Pendekatan Komunikatif (Communicative Approach)</h3>
+    <p>Pendekatan ini menekankan pada kemampuan komunikatif sebagai tujuan utama pembelajaran bahasa. Kurikulum yang berbasis komunikatif mengintegrasikan empat keterampilan bahasa dalam konteks yang bermakna.</p>
+
+    <h3>c. Task-Based Language Teaching (TBLT)</h3>
+    <p>TBLT menekankan pada penggunaan tugas-tugas yang bermakna sebagai unit utama pembelajaran. Peserta didik belajar bahasa melalui penyelesaian tugas-tugas yang autentik.</p>
+
+    <h3>d. Content and Language Integrated Learning (CLIL)</h3>
+    <p>CLIL mengintegrasikan pembelajaran bahasa dengan pembelajaran konten mata pelajaran lain. Pendekatan ini semakin populer di berbagai negara, termasuk Indonesia.</p>
+
+    <div class="info-box">
+      <strong>📌 Implikasi Praktis:</strong> Perkembangan teori ini mendorong pergeseran dari pendekatan tradisional yang berpusat pada guru dan tata bahasa menuju pendekatan yang berpusat pada peserta didik dan komunikasi autentik.
+    </div>
+  </section>
+
+  <!-- MATERI 2.5 -->
+  <section class="materi-section">
+    <h2>2.5 Relevansi Landasan dalam Pengembangan Kurikulum Bahasa Inggris</h2>
+    <p>Keempat landasan (filosofis, psikologis, sosial-budaya, dan ilmiah) saling terkait dan harus dipertimbangkan secara simultan dalam pengembangan kurikulum bahasa Inggris. Berikut adalah hubungan dan relevansinya:</p>
+
+    <ul>
+      <li><strong>Landasan filosofis</strong> menentukan <em>tujuan</em> pendidikan bahasa Inggris.</li>
+      <li><strong>Landasan psikologis</strong> menentukan <em>proses</em> pembelajaran yang efektif.</li>
+      <li><strong>Landasan sosial-budaya</strong> menentukan <em>konteks</em> dan relevansi materi.</li>
+      <li><strong>Landasan ilmiah</strong> memberikan <em>kerangka teoretis</em> dan pendekatan metodologis.</li>
+    </ul>
+
+    <p>Dalam pengembangan kurikulum bahasa Inggris di Indonesia, keempat landasan ini diintegrasikan dalam:</p>
+    <ul>
+      <li><strong>Kurikulum Merdeka</strong>: Memberikan fleksibilitas namun tetap berbasis pada nilai-nilai Pancasila.</li>
+      <li><strong>Profil Pelajar Pancasila</strong>: Mengintegrasikan nilai-nilai karakter dalam pembelajaran bahasa.</li>
+      <li><strong>Capaian Pembelajaran (CP)</strong>: Dirumuskan berdasarkan teori perkembangan bahasa dan kebutuhan peserta didik.</li>
+    </ul>
+  </section>
+
+  <!-- RANGKUMAN -->
+  <section class="materi-section">
+    <h2>📋 Rangkuman</h2>
+    <ul>
+      <li>Landasan filosofis (perennialisme, esensialisme, progresivisme) menentukan arah dan tujuan kurikulum.</li>
+      <li>Landasan psikologis (behaviorisme, kognitivisme, konstruktivisme, humanisme) menentukan proses pembelajaran.</li>
+      <li>Landasan sosial-budaya mempertimbangkan konteks masyarakat, keragaman budaya, dan nilai-nilai lokal.</li>
+      <li>Landasan ilmiah mencakup teori pemerolehan bahasa, pendekatan komunikatif, TBLT, dan CLIL.</li>
+      <li>Keempat landasan saling terkait dan harus dipertimbangkan secara integratif dalam pengembangan kurikulum.</li>
+    </ul>
+  </section>
+
+  <!-- NAVIGASI -->
+  <div class="nav-buttons">
+    <a href="1.html" class="nav-btn">← Bab 1: Konsep Dasar</a>
+    <a href="uji-formatif-2.html" class="nav-btn quiz-btn">📝 Uji Formatif Bab 2</a>
+    <a href="3.html" class="nav-btn primary">Bab 3: Analisis Kebutuhan →</a>
+  </div>
+
+</div>
+
+<footer>
+  <p><strong>Jumatul Hidayah, M.Pd</strong> — Fakultas Tarbiyah IAIN Curup</p>
+  <p>© 2026 | English Curriculum and Material Development for Indonesian School</p>
+</footer>
+
+</body>
+</html>

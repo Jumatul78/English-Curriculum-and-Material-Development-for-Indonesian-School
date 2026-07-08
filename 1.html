@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bab 1 - Konsep Dasar Kurikulum dan Pengembangan Materi</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+    color: #e8eef3;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 30px 20px; }
+
+  /* HEADER */
+  .bab-header {
+    text-align: center;
+    padding: 40px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 40px;
+  }
+  .bab-header .breadcrumb {
+    font-size: 0.85rem;
+    color: #b0c4d4;
+    margin-bottom: 15px;
+  }
+  .bab-header .breadcrumb a {
+    color: #ffc107;
+    text-decoration: none;
+  }
+  .bab-header .breadcrumb a:hover { text-decoration: underline; }
+  .bab-header .tag {
+    display: inline-block;
+    background: rgba(255,193,7,0.15);
+    color: #ffc107;
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+  .bab-header h1 {
+    font-size: 2rem;
+    background: linear-gradient(90deg, #ffc107, #ff9800);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+  }
+  .bab-header .chapter-num {
+    font-size: 0.95rem;
+    color: #b0c4d4;
+    letter-spacing: 3px;
+  }
+
+  /* MATERI */
+  .materi-section {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 35px;
+    margin-bottom: 30px;
+  }
+  .materi-section h2 {
+    color: #ffc107;
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid rgba(255,193,7,0.3);
+  }
+  .materi-section h3 {
+    color: #ffc107;
+    font-size: 1.15rem;
+    margin: 20px 0 10px;
+  }
+  .materi-section p {
+    color: #cfd8dc;
+    margin-bottom: 12px;
+    text-align: justify;
+  }
+  .materi-section ul, .materi-section ol {
+    margin: 10px 0 15px 25px;
+    color: #cfd8dc;
+  }
+  .materi-section li { margin-bottom: 8px; }
+  .materi-section strong { color: #ffc107; }
+
+  .highlight-box {
+    background: rgba(255,193,7,0.08);
+    border-left: 4px solid #ffc107;
+    padding: 18px 22px;
+    border-radius: 8px;
+    margin: 20px 0;
+    font-style: italic;
+    color: #e0e0e0;
+  }
+  .highlight-box cite {
+    display: block;
+    margin-top: 8px;
+    color: #ffc107;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  .info-box {
+    background: rgba(79,195,247,0.08);
+    border-left: 4px solid #4fc3f7;
+    padding: 18px 22px;
+    border-radius: 8px;
+    margin: 20px 0;
+    color: #e0e0e0;
+  }
+  .info-box strong { color: #4fc3f7; }
+
+  /* UJI FORMATIF */
+  .quiz-section {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,193,7,0.3);
+    border-radius: 14px;
+    padding: 35px;
+    margin: 40px 0;
+  }
+  .quiz-section h2 {
+    color: #ffc107;
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+  .quiz-section .quiz-intro {
+    text-align: center;
+    color: #b0c4d4;
+    margin-bottom: 25px;
+    font-size: 0.95rem;
+  }
+  .question {
+    background: rgba(255,255,255,0.03);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .question p.q-text {
+    color: #fff;
+    font-weight: 600;
+    margin-bottom: 15px;
+  }
+  .question p.q-text .q-num {
+    color: #ffc107;
+    margin-right: 8px;
+  }
+  .options label {
+    display: block;
+    background: rgba(255,255,255,0.03);
+    padding: 10px 15px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+    color: #cfd8dc;
+  }
+  .options label:hover {
+    background: rgba(255,193,7,0.1);
+    border-color: rgba(255,193,7,0.3);
+  }
+  .options input[type="radio"] {
+    margin-right: 10px;
+    accent-color: #ffc107;
+  }
+  .feedback {
+    display: none;
+    margin-top: 12px;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+  }
+  .feedback.correct {
+    background: rgba(76,175,80,0.15);
+    border-left: 3px solid #4caf50;
+    color: #a5d6a7;
+  }
+  .feedback.incorrect {
+    background: rgba(244,67,54,0.15);
+    border-left: 3px solid #f44336;
+    color: #ef9a9a;
+  }
+
+  .btn-check {
+    display: block;
+    width: 100%;
+    background: linear-gradient(90deg, #ffc107, #ff9800);
+    color: #0f2027;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: transform 0.2s;
+  }
+  .btn-check:hover { transform: translateY(-2px); }
+
+  .score-display {
+    display: none;
+    text-align: center;
+    background: rgba(255,193,7,0.1);
+    border: 2px solid #ffc107;
+    border-radius: 12px;
+    padding: 25px;
+    margin-top: 25px;
+  }
+  .score-display h3 {
+    color: #ffc107;
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+  }
+  .score-display .score-num {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #ffc107;
+    margin: 10px 0;
+  }
+  .score-display .score-msg {
+    color: #cfd8dc;
+    font-size: 0.95rem;
+  }
+
+  /* NAVIGASI */
+  .nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 40px 0;
+    flex-wrap: wrap;
+  }
+  .nav-btn {
+    flex: 1;
+    min-width: 200px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,193,7,0.3);
+    color: #ffc107;
+    padding: 15px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.3s;
+    font-weight: 600;
+  }
+  .nav-btn:hover {
+    background: rgba(255,193,7,0.15);
+    transform: translateY(-2px);
+  }
+  .nav-btn.primary {
+    background: linear-gradient(90deg, #ffc107, #ff9800);
+    color: #0f2027;
+    border: none;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 30px 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    color: #90a4ae;
+    font-size: 0.9rem;
+    margin-top: 40px;
+  }
+  footer strong { color: #ffc107; }
+
+  @media (max-width: 600px) {
+    .bab-header h1 { font-size: 1.5rem; }
+    .materi-section, .quiz-section { padding: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <header class="bab-header">
+    <div class="breadcrumb">
+      <a href="index.html">🏠 Beranda</a> / Bab 1
+    </div>
+    <span class="tag">✧ BAB 1 ✧</span>
+    <h1>Konsep Dasar Kurikulum dan Pengembangan Materi</h1>
+    <p class="chapter-num">ENGLISH CURRICULUM AND MATERIAL DEVELOPMENT</p>
+  </header>
+
+  <!-- TUJUAN PEMBELAJARAN -->
+  <section class="materi-section">
+    <h2>🎯 Capaian Pembelajaran</h2>
+    <p>Setelah mempelajari bab ini, mahasiswa diharapkan mampu:</p>
+    <ol>
+      <li>Menjelaskan pengertian kurikulum dan pengembangan materi ajar secara komprehensif.</li>
+      <li>Mendeskripsikan hakikat kurikulum bahasa Inggris dalam konteks pendidikan.</li>
+      <li>Mengidentifikasi ruang lingkup kurikulum dan materi ajar bahasa Inggris.</li>
+      <li>Menganalisis hubungan antara kurikulum dengan pengembangan materi ajar.</li>
+      <li>Menguraikan pentingnya pengembangan materi ajar dalam konteks pendidikan di Indonesia.</li>
+    </ol>
+  </section>
+
+  <!-- MATERI 1 -->
+  <section class="materi-section">
+    <h2>1.1 Pengertian Kurikulum</h2>
+    <p>Kata <strong>"kurikulum"</strong> berasal dari bahasa Latin <em>curriculum</em> yang berarti "jalan yang harus ditempuh" (<em>a running course</em>). Secara historis, istilah ini pertama kali digunakan dalam dunia pendidikan oleh Peter Ramus pada tahun 1576 di Universitas Paris untuk merujuk pada rangkaian mata kuliah yang harus ditempuh mahasiswa.</p>
+
+    <p>Secara etimologis, kurikulum memiliki beberapa dimensi pengertian:</p>
+    <ul>
+      <li><strong>Sebagai subjek</strong>: rangkaian mata pelajaran yang harus dipelajari siswa.</li>
+      <li><strong>Sebagai pengalaman belajar</strong>: seluruh pengalaman yang diperoleh siswa selama proses pendidikan.</li>
+      <li><strong>Sebagai rencana pembelajaran</strong>: dokumen tertulis yang berisi tujuan, materi, metode, dan evaluasi.</li>
+    </ul>
+
+    <div class="highlight-box">
+      "Curriculum is all of the experiences of learners which are planned and directed by the school to attain its educational goals."
+      <cite>— Hunt (dalam Oliva, 2005)</cite>
+    </div>
+
+    <p>Menurut <strong>UU No. 20 Tahun 2003</strong> tentang Sistem Pendidikan Nasional, kurikulum adalah seperangkat rencana dan pengaturan mengenai tujuan, isi, dan bahan pelajaran serta cara yang digunakan sebagai pedoman penyelenggaraan kegiatan pembelajaran untuk mencapai tujuan pendidikan tertentu.</p>
+  </section>
+
+  <!-- MATERI 2 -->
+  <section class="materi-section">
+    <h2>1.2 Hakikat Kurikulum Bahasa Inggris</h2>
+    <p>Kurikulum bahasa Inggris merupakan kurikulum spesifik yang dirancang untuk mengembangkan kompetensi komunikatif peserta didik dalam bahasa Inggris. Hakikat kurikulum ini berbeda dengan mata pelajaran lain karena menekankan pada <strong>four language skills</strong> (listening, speaking, reading, writing) serta aspek kebahasaan (grammar, vocabulary, pronunciation).</p>
+
+    <p>Beberapa karakteristik utama kurikulum bahasa Inggris:</p>
+    <ul>
+      <li><strong>Berbasis kompetensi komunikatif</strong>: menekankan kemampuan menggunakan bahasa dalam konteks nyata.</li>
+      <li><strong>Pendekatan student-centered</strong>: pembelajaran berpusat pada peserta didik.</li>
+      <li><strong>Integratif</strong>: keempat keterampilan bahasa diajarkan secara terpadu.</li>
+      <li><strong>Kontekstual</strong>: materi disesuaikan dengan kebutuhan dan latar belakang peserta didik.</li>
+      <li><strong>Progressif</strong>: disusun secara bertahap dari sederhana ke kompleks.</li>
+    </ul>
+
+    <div class="info-box">
+      <strong>💡 Catatan Penting:</strong> Dalam konteks Indonesia, kurikulum bahasa Inggris juga harus memperhatikan aspek <em>English as a Foreign Language</em> (EFL), di mana bahasa Inggris bukan merupakan bahasa sehari-hari di lingkungan peserta didik.
+    </div>
+  </section>
+
+  <!-- MATERI 3 -->
+  <section class="materi-section">
+    <h2>1.3 Ruang Lingkup Kurikulum</h2>
+    <p>Ruang lingkup kurikulum mencakup komponen-komponen yang saling berkaitan dalam sebuah sistem pendidikan. Menurut <strong>Oliva & Gordon (2013)</strong>, terdapat empat komponen utama kurikulum:</p>
+
+    <ol>
+      <li><strong>Tujuan (Aims, Goals, and Objectives)</strong>: arah yang ingin dicapai melalui proses pendidikan.</li>
+      <li><strong>Isi/Materi (Content or Subject Matter)</strong>: bahan kajian yang akan dipelajari peserta didik.</li>
+      <li><strong>Organisasi/Pengalaman Belajar (Organization or Learning Experiences)</strong>: cara materi disajikan dan dialami peserta didik.</li>
+      <li><strong>Evaluasi (Evaluation)</strong>: proses pengukuran ketercapaian tujuan pembelajaran.</li>
+    </ol>
+
+    <p>Keempat komponen ini saling terkait secara sistemik. Perubahan pada salah satu komponen akan berdampak pada komponen lainnya. Oleh karena itu, pengembangan kurikulum harus dilakukan secara holistik dan terintegrasi.</p>
+  </section>
+
+  <!-- MATERI 4 -->
+  <section class="materi-section">
+    <h2>1.4 Pengertian Pengembangan Materi Ajar</h2>
+    <p><strong>Pengembangan materi ajar</strong> (material development) adalah proses perencanaan, penyusunan, adaptasi, dan evaluasi bahan-bahan pembelajaran yang digunakan untuk memfasilitasi pencapaian tujuan pembelajaran. Menurut <strong>Tomlinson (2011)</strong>, pengembangan materi mencakup seluruh proses yang terlibat dalam produksi bahan ajar, termasuk analisis kebutuhan, desain, produksi, evaluasi, dan revisi.</p>
+
+    <p>Ruang lingkup pengembangan materi ajar meliputi:</p>
+    <ul>
+      <li><strong>Writing</strong>: menyusun materi baru dari nol.</li>
+      <li><strong>Selecting</strong>: memilih materi yang sudah ada sesuai kebutuhan.</li>
+      <li><strong>Adapting</strong>: memodifikasi materi yang sudah ada agar lebih sesuai.</li>
+      <li><strong>Adopting</strong>: menggunakan materi yang sudah ada secara utuh.</li>
+    </ul>
+
+    <div class="highlight-box">
+      "Materials development is both a science and an art. It should be informed by theory and research but also shaped by the teacher's intuition, experience, and creativity."
+      <cite>— Tomlinson (2011)</cite>
+    </div>
+  </section>
+
+  <!-- MATERI 5 -->
+  <section class="materi-section">
+    <h2>1.5 Hubungan Kurikulum dan Materi Ajar</h2>
+    <p>Kurikulum dan materi ajar memiliki hubungan yang erat dan saling melengkapi. <strong>Kurikulum</strong> merupakan dokumen perencanaan yang bersifat makro, sedangkan <strong>materi ajar</strong> merupakan implementasi operasional dari kurikulum tersebut.</p>
+
+    <p>Hubungan keduanya dapat digambarkan sebagai berikut:</p>
+    <ul>
+      <li>Kurikulum menetapkan <strong>tujuan dan kompetensi</strong> yang harus dicapai; materi ajar menyediakan <strong>bahan dan aktivitas</strong> untuk mencapainya.</li>
+      <li>Kurikulum bersifat <strong>umum dan nasional</strong>; materi ajar dapat disesuaikan dengan <strong>konteks lokal</strong> dan kebutuhan peserta didik.</li>
+      <li>Kurikulum menjadi <strong>pedoman</strong>; materi ajar menjadi <strong>alat operasional</strong> bagi guru di kelas.</li>
+    </ul>
+
+    <div class="info-box">
+      <strong>📌 Prinsip Kunci:</strong> Materi ajar yang baik adalah materi yang mampu "menghidupkan" kurikulum di dalam kelas — menerjemahkan tujuan abstrak menjadi pengalaman belajar yang konkret dan bermakna bagi peserta didik.
+    </div>
+  </section>
+
+  <!-- MATERI 6 -->
+  <section class="materi-section">
+    <h2>1.6 Pentingnya Pengembangan Materi dalam Konteks Indonesia</h2>
+    <p>Pengembangan materi ajar bahasa Inggris di Indonesia memiliki tantangan dan peluang tersendiri. Beberapa alasan mengapa pengembangan materi ajar menjadi sangat penting dalam konteks Indonesia:</p>
+
+    <ol>
+      <li><strong>Keragaman budaya dan bahasa daerah</strong>: Indonesia memiliki lebih dari 700 bahasa daerah, sehingga materi ajar harus sensitif terhadap latar belakang linguistik peserta didik.</li>
+      <li><strong>Status EFL</strong>: bahasa Inggris bukan bahasa sehari-hari, sehingga materi harus menyediakan paparan (exposure) yang memadai.</li>
+      <li><strong>Kurikulum Merdeka</strong>: memberikan fleksibilitas bagi guru untuk mengembangkan materi yang kontekstual.</li>
+      <li><strong>Keterbatasan buku teks</strong>: tidak semua buku teks tersedia dalam kualitas dan kuantitas yang memadai di seluruh wilayah Indonesia.</li>
+      <li><strong>Tuntutan abad 21</strong>: materi harus mengintegrasikan keterampilan 4C (Critical Thinking, Creativity, Collaboration, Communication) dan literasi digital.</li>
+      <li><strong>Pendidikan karakter</strong>: materi ajar harus mampu menanamkan nilai-nilai Profil Pelajar Pancasila.</li>
+    </ol>
+
+    <p>Dengan demikian, guru bahasa Inggris di Indonesia tidak hanya berperan sebagai "pengguna" kurikulum, tetapi juga sebagai "pengembang" materi ajar yang kreatif dan inovatif.</p>
+  </section>
+
+  <!-- RANGKUMAN -->
+  <section class="materi-section">
+    <h2>📋 Rangkuman</h2>
+    <ul>
+      <li>Kurikulum berasal dari bahasa Latin <em>curriculum</em> yang berarti "jalan yang harus ditempuh".</li>
+      <li>Kurikulum bahasa Inggris menekankan kompetensi komunikatif melalui integrasi empat keterampilan bahasa.</li>
+      <li>Ruang lingkup kurikulum meliputi tujuan, isi, organisasi pengalaman belajar, dan evaluasi.</li>
+      <li>Pengembangan materi ajar mencakup writing, selecting, adapting, dan adopting.</li>
+      <li>Kurikulum dan materi ajar saling melengkapi: kurikulum sebagai pedoman, materi ajar sebagai alat operasional.</li>
+      <li>Pengembangan materi ajar di Indonesia harus memperhatikan keragaman budaya, status EFL, dan tuntutan abad 21.</li>
+    </ul>
+  </section>
+
+  <!-- UJI FORMATIF -->
+  <section class="quiz-section">
+    <h2>📝 Uji Formatif Bab 1</h2>
+    <p class="quiz-intro">Pilihlah satu jawaban yang paling tepat untuk setiap pertanyaan berikut. Klik tombol "Periksa Jawaban" untuk melihat hasil Anda.</p>
+
+    <form id="quizForm">
+
+      <!-- Soal 1 -->
+      <div class="question" data-correct="b">
+        <p class="q-text"><span class="q-num">1.</span>Secara etimologis, kata "kurikulum" berasal dari bahasa Latin yang bermakna...</p>
+        <div class="options">
+          <label><input type="radio" name="q1" value="a"> Kumpulan buku pelajaran</label>
+          <label><input type="radio" name="q1" value="b"> Jalan yang harus ditempuh</label>
+          <label><input type="radio" name="q1" value="c"> Rencana pembelajaran guru</label>
+          <label><input type="radio" name="q1" value="d"> Daftar nilai siswa</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Soal 2 -->
+      <div class="question" data-correct="c">
+        <p class="q-text"><span class="q-num">2.</span>Menurut UU No. 20 Tahun 2003, kurikulum adalah seperangkat rencana dan pengaturan mengenai tujuan, isi, dan bahan pelajaran serta cara yang digunakan sebagai pedoman penyelenggaraan kegiatan pembelajaran untuk mencapai...</p>
+        <div class="options">
+          <label><input type="radio" name="q2" value="a"> Target kelulusan siswa</label>
+          <label><input type="radio" name="q2" value="b"> Standar internasional</label>
+          <label><input type="radio" name="q2" value="c"> Tujuan pendidikan tertentu</label>
+          <label><input type="radio" name="q2" value="d"> Kebutuhan pasar kerja</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Soal 3 -->
+      <div class="question" data-correct="a">
+        <p class="q-text"><span class="q-num">3.</span>Karakteristik utama kurikulum bahasa Inggris yang membedakannya dari mata pelajaran lain adalah...</p>
+        <div class="options">
+          <label><input type="radio" name="q3" value="a"> Berbasis kompetensi komunikatif melalui empat keterampilan bahasa</label>
+          <label><input type="radio" name="q3" value="b"> Menekankan hafalan kosakata</label>
+          <label><input type="radio" name="q3" value="c"> Fokus pada tata bahasa semata</label>
+          <label><input type="radio" name="q3" value="d"> Menggunakan bahasa ibu sebagai pengantar utama</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Soal 4 -->
+      <div class="question" data-correct="d">
+        <p class="q-text"><span class="q-num">4.</span>Menurut Oliva & Gordon (2013), berikut ini yang BUKAN merupakan komponen utama kurikulum adalah...</p>
+        <div class="options">
+          <label><input type="radio" name="q4" value="a"> Tujuan (Aims, Goals, Objectives)</label>
+          <label><input type="radio" name="q4" value="b"> Isi/Materi (Content)</label>
+          <label><input type="radio" name="q4" value="c"> Evaluasi (Evaluation)</label>
+          <label><input type="radio" name="q4" value="d"> Sarana dan prasarana sekolah</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Soal 5 -->
+      <div class="question" data-correct="b">
+        <p class="q-text"><span class="q-num">5.</span>Menurut Tomlinson (2011), proses memodifikasi materi ajar yang sudah ada agar lebih sesuai dengan kebutuhan peserta didik disebut...</p>
+        <div class="options">
+          <label><input type="radio" name="q5" value="a"> Writing</label>
+          <label><input type="radio" name="q5" value="b"> Adapting</label>
+          <label><input type="radio" name="q5" value="c"> Selecting</label>
+          <label><input type="radio" name="q5" value="d"> Adopting</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Soal 6 -->
+      <div class="question" data-correct="c">
+        <p class="q-text"><span class="q-num">6.</span>Hubungan antara kurikulum dan materi ajar dapat digambarkan sebagai berikut...</p>
+        <div class="options">
+          <label><input type="radio" name="q6" value="a"> Kurikulum dan materi ajar adalah dua hal yang terpisah</label>
+          <label><input type="radio" name="q6" value="b"> Materi ajar menentukan isi kurikulum</label>
+          <label><input type="radio" name="q6" value="c"> Kurikulum sebagai pedoman, materi ajar sebagai alat operasional</label>
+          <label><input type="radio" name="q6" value="d"> Materi ajar lebih penting daripada kurikulum</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Soal 7 -->
+      <div class="question" data-correct="a">
+        <p class="q-text"><span class="q-num">7.</span>Dalam konteks Indonesia, pengembangan materi ajar bahasa Inggris menjadi sangat penting karena beberapa alasan, KECUALI...</p>
+        <div class="options">
+          <label><input type="radio" name="q7" value="a"> Bahasa Inggris merupakan bahasa sehari-hari masyarakat Indonesia</label>
+          <label><input type="radio" name="q7" value="b"> Indonesia memiliki keragaman budaya dan bahasa daerah</label>
+          <label><input type="radio" name="q7" value="c"> Tuntutan keterampilan abad 21</label>
+          <label><input type="radio" name="q7" value="d"> Fleksibilitas Kurikulum Merdeka</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <button type="button" class="btn-check" onclick="checkQuiz()">✔ Periksa Jawaban</button>
+
+      <div class="score-display" id="scoreDisplay">
+        <h3>Hasil Uji Formatif</h3>
+        <div class="score-num" id="scoreNum">0/7</div>
+        <p class="score-msg" id="scoreMsg"></p>
+      </div>
+
+    </form>
+  </section>
+
+  <!-- NAVIGASI -->
+  <div class="nav-buttons">
+    <a href="index.html" class="nav-btn">← Kembali ke Beranda</a>
+    <a href="2.html" class="nav-btn primary">Lanjut ke Bab 2 →</a>
+  </div>
+
+</div>
+
+<footer>
+  <p><strong>Jumatul Hidayah, M.Pd</strong> — Fakultas Tarbiyah IAIN Curup</p>
+  <p>© 2026 | English Curriculum and Material Development for Indonesian School</p>
+</footer>
+
+<script>
+  function checkQuiz() {
+    const questions = document.querySelectorAll('.question');
+    let score = 0;
+    let answered = 0;
+
+    questions.forEach((q, index) => {
+      const correct = q.getAttribute('data-correct');
+      const selected = q.querySelector('input[type="radio"]:checked');
+      const feedback = q.querySelector('.feedback');
+
+      if (selected) {
+        answered++;
+        if (selected.value === correct) {
+          score++;
+          feedback.className = 'feedback correct';
+          feedback.innerHTML = '✔ <strong>Benar!</strong> Jawaban Anda tepat.';
+        } else {
+          feedback.className = 'feedback incorrect';
+          feedback.innerHTML = '✘ <strong>Kurang tepat.</strong> Jawaban yang benar adalah: <strong>' + correct.toUpperCase() + '</strong>';
+        }
+        feedback.style.display = 'block';
+      } else {
+        feedback.className = 'feedback incorrect';
+        feedback.innerHTML = '⚠ Anda belum menjawab pertanyaan ini.';
+        feedback.style.display = 'block';
+      }
+    });
+
+    const scoreDisplay = document.getElementById('scoreDisplay');
+    const scoreNum = document.getElementById('scoreNum');
+    const scoreMsg = document.getElementById('scoreMsg');
+
+    scoreNum.textContent = score + ' / ' + questions.length;
+    scoreDisplay.style.display = 'block';
+
+    const percentage = (score / questions.length) * 100;
+    if (percentage === 100) {
+      scoreMsg.textContent = '🌟 Sempurna! Anda telah memahami materi Bab 1 dengan sangat baik.';
+    } else if (percentage >= 70) {
+      scoreMsg.textContent = '👍 Bagus! Pemahaman Anda sudah baik. Pelajari kembali bagian yang belum dikuasai.';
+    } else if (percentage >= 50) {
+      scoreMsg.textContent = '📖 Cukup. Disarankan untuk membaca ulang materi Bab 1 dengan lebih teliti.';
+    } else {
+      scoreMsg.textContent = '💪 Perlu belajar lebih giat. Silakan baca kembali materi Bab 1 secara menyeluruh.';
+    }
+
+    scoreDisplay.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+</script>
+
+</body>
+</html>

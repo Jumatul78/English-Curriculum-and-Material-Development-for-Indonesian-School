@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uji Formatif Bab 1 | English Curriculum and Material Development</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+    color: #e8eef3;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+  .container { max-width: 950px; margin: 0 auto; padding: 30px 20px; }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    padding: 40px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 30px;
+  }
+  .header .tag {
+    display: inline-block;
+    background: rgba(255,193,7,0.15);
+    color: #ffc107;
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+  .header h1 {
+    font-size: 2rem;
+    background: linear-gradient(90deg, #ffc107, #ff9800);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+  }
+  .header .subtitle {
+    color: #b0c4d4;
+    font-size: 1rem;
+    max-width: 700px;
+    margin: 0 auto 15px;
+  }
+  .header .topic {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,193,7,0.2);
+    border-radius: 10px;
+    padding: 15px 20px;
+    margin-top: 20px;
+    font-size: 0.9rem;
+    color: #cfd8dc;
+  }
+  .header .topic strong { color: #ffc107; }
+
+  /* SCORE PANEL */
+  .score-panel {
+    background: linear-gradient(135deg, rgba(255,193,7,0.1), rgba(255,152,0,0.05));
+    border: 2px solid #ffc107;
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    text-align: center;
+  }
+  .score-item {
+    background: rgba(0,0,0,0.2);
+    padding: 15px;
+    border-radius: 10px;
+  }
+  .score-item .label {
+    color: #b0c4d4;
+    font-size: 0.85rem;
+    margin-bottom: 5px;
+  }
+  .score-item .value {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #ffc107;
+  }
+  .score-item .sub {
+    color: #90a4ae;
+    font-size: 0.8rem;
+  }
+
+  /* SECTION */
+  .section {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 30px;
+    margin-bottom: 30px;
+  }
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #ffc107;
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid rgba(255,193,7,0.3);
+  }
+  .section-title .badge {
+    background: #ffc107;
+    color: #0f2027;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  /* IDENTITAS */
+  .identity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+  }
+  .form-group label {
+    color: #b0c4d4;
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .form-group label .req { color: #f44336; }
+  .form-group input,
+  .form-group select {
+    background: rgba(0,0,0,0.2);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #e8eef3;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+  .form-group input:focus,
+  .form-group select:focus {
+    outline: none;
+    border-color: #ffc107;
+    background: rgba(0,0,0,0.3);
+  }
+  .form-group select option { background: #203a43; }
+
+  .warning-box {
+    background: rgba(255,152,0,0.1);
+    border-left: 4px solid #ff9800;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-top: 20px;
+    color: #ffe0b2;
+    font-size: 0.9rem;
+  }
+
+  /* QUESTION */
+  .question {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 18px;
+  }
+  .question .q-head {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .question .q-num {
+    background: #ffc107;
+    color: #0f2027;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .question .q-text {
+    color: #fff;
+    font-weight: 500;
+    flex: 1;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-left: 44px;
+  }
+  .options label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: rgba(255,255,255,0.03);
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+    color: #cfd8dc;
+  }
+  .options label:hover {
+    background: rgba(255,193,7,0.1);
+    border-color: rgba(255,193,7,0.3);
+  }
+  .options input[type="radio"] {
+    margin-top: 3px;
+    accent-color: #ffc107;
+  }
+  .feedback {
+    display: none;
+    margin: 12px 0 0 44px;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+  }
+  .feedback.correct {
+    background: rgba(76,175,80,0.15);
+    border-left: 3px solid #4caf50;
+    color: #a5d6a7;
+  }
+  .feedback.incorrect {
+    background: rgba(244,67,54,0.15);
+    border-left: 3px solid #f44336;
+    color: #ef9a9a;
+  }
+
+  /* ESSAY */
+  .essay-item {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 18px;
+  }
+  .essay-item .q-head {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .essay-item .q-num {
+    background: #4fc3f7;
+    color: #0f2027;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .essay-item textarea {
+    width: 100%;
+    min-height: 120px;
+    background: rgba(0,0,0,0.2);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #e8eef3;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    resize: vertical;
+    transition: all 0.2s;
+  }
+  .essay-item textarea:focus {
+    outline: none;
+    border-color: #4fc3f7;
+  }
+  .essay-item .rubric {
+    margin-top: 10px;
+    font-size: 0.85rem;
+    color: #90a4ae;
+    font-style: italic;
+  }
+
+  /* BUTTONS */
+  .btn-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin: 30px 0;
+  }
+  .btn {
+    padding: 14px 20px;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary {
+    background: linear-gradient(90deg, #ffc107, #ff9800);
+    color: #0f2027;
+  }
+  .btn-secondary {
+    background: rgba(79,195,247,0.15);
+    color: #4fc3f7;
+    border: 1px solid rgba(79,195,247,0.3);
+  }
+  .btn-tertiary {
+    background: rgba(255,255,255,0.05);
+    color: #b0c4d4;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .btn-danger {
+    background: rgba(244,67,54,0.15);
+    color: #ef9a9a;
+    border: 1px solid rgba(244,67,54,0.3);
+  }
+
+  /* COMPLETION */
+  .completion {
+    display: none;
+    background: linear-gradient(135deg, rgba(76,175,80,0.15), rgba(76,175,80,0.05));
+    border: 2px solid #4caf50;
+    border-radius: 14px;
+    padding: 30px;
+    text-align: center;
+    margin: 30px 0;
+  }
+  .completion h3 {
+    color: #4caf50;
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+  }
+  .completion p { color: #cfd8dc; }
+
+  /* NAVIGATION */
+  .nav-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 30px 0;
+    flex-wrap: wrap;
+  }
+  .nav-btn {
+    flex: 1;
+    min-width: 200px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,193,7,0.3);
+    color: #ffc107;
+    padding: 15px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.3s;
+    font-weight: 600;
+  }
+  .nav-btn:hover {
+    background: rgba(255,193,7,0.15);
+    transform: translateY(-2px);
+  }
+  .nav-btn.primary {
+    background: linear-gradient(90deg, #ffc107, #ff9800);
+    color: #0f2027;
+    border: none;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 30px 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    color: #90a4ae;
+    font-size: 0.9rem;
+    margin-top: 40px;
+  }
+  footer strong { color: #ffc107; }
+  footer a { color: #4fc3f7; text-decoration: none; }
+
+  /* FLOATING ACTION */
+  .fab {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: linear-gradient(135deg, #ffc107, #ff9800);
+    color: #0f2027;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    text-decoration: none;
+    box-shadow: 0 8px 25px rgba(255,193,7,0.4);
+    transition: transform 0.2s;
+    z-index: 100;
+  }
+  .fab:hover { transform: scale(1.1); }
+
+  /* PRINT */
+  @media print {
+    body { background: white; color: black; }
+    .container { max-width: 100%; padding: 10px; }
+    .section, .question, .essay-item {
+      background: white;
+      border: 1px solid #ccc;
+      color: black;
+      break-inside: avoid;
+    }
+    .btn-group, .fab, .nav-bottom, .warning-box { display: none !important; }
+    .header h1, .section-title, .score-item .value {
+      -webkit-text-fill-color: #000;
+      color: #000;
+    }
+    .options label, .form-group input, .form-group select, .essay-item textarea {
+      background: white;
+      color: black;
+      border: 1px solid #999;
+    }
+    .feedback { display: block !important; }
+  }
+
+  @media (max-width: 600px) {
+    .header h1 { font-size: 1.5rem; }
+    .section { padding: 20px; }
+    .options { margin-left: 0; }
+    .feedback { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <header class="header">
+    <span class="tag">✧ UJI FORMATIF ✧</span>
+    <h1>📝 Uji Formatif Bab 1</h1>
+    <p class="subtitle">Konsep Dasar Kurikulum dan Pengembangan Materi</p>
+    <div class="topic">
+      <strong>Materi:</strong> Pengertian kurikulum, hakikat kurikulum bahasa Inggris, ruang lingkup kurikulum, pengembangan materi ajar (writing, selecting, adapting, adopting), hubungan kurikulum dan materi ajar, serta konteks pengembangan materi di Indonesia.
+    </div>
+  </header>
+
+  <!-- SCORE PANEL -->
+  <div class="score-panel">
+    <div class="score-item">
+      <div class="label">Skor Akhir</div>
+      <div class="value" id="finalScore">0</div>
+      <div class="sub">dari 200</div>
+    </div>
+    <div class="score-item">
+      <div class="label">📋 PG</div>
+      <div class="value" id="pgScore">0</div>
+      <div class="sub">/ 100</div>
+    </div>
+    <div class="score-item">
+      <div class="label">✍️ Essay</div>
+      <div class="value" id="essayScore">0</div>
+      <div class="sub">/ 100</div>
+    </div>
+    <div class="score-item">
+      <div class="label">Status</div>
+      <div class="value" id="statusScore" style="font-size:1.2rem;">—</div>
+      <div class="sub">Belum dinilai</div>
+    </div>
+  </div>
+
+  <form id="ujianForm">
+
+    <!-- IDENTITAS -->
+    <section class="section">
+      <h2 class="section-title">📋 Identitas Mahasiswa</h2>
+      <div class="identity-grid">
+        <div class="form-group">
+          <label>Nama Lengkap <span class="req">*</span></label>
+          <input type="text" id="nama" required>
+        </div>
+        <div class="form-group">
+          <label>NIM <span class="req">*</span></label>
+          <input type="text" id="nim" required>
+        </div>
+        <div class="form-group">
+          <label>📅 Tanggal Ujian</label>
+          <input type="date" id="tanggal">
+        </div>
+        <div class="form-group">
+          <label>Fakultas</label>
+          <input type="text" id="fakultas" value="Fakultas Tarbiyah" placeholder="Fakultas Tarbiyah">
+        </div>
+        <div class="form-group">
+          <label>Program Studi</label>
+          <select id="prodi">
+            <option>Pendidikan Bahasa Inggris</option>
+            <option>Tarbiyah</option>
+            <option>PAI</option>
+            <option>PGMI</option>
+            <option>Lainnya</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Semester</label>
+          <select id="semester">
+            <option>Semester 1</option>
+            <option>Semester 2</option>
+            <option>Semester 3</option>
+            <option>Semester 4</option>
+            <option>Semester 5</option>
+            <option>Semester 6</option>
+            <option>Semester 7</option>
+            <option>Semester 8</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Kelas</label>
+          <input type="text" id="kelas" placeholder="Contoh: PBI 3A">
+        </div>
+      </div>
+      <div class="warning-box">
+        ⚠️ <strong>Perhatian:</strong> Harap selesaikan semua 10 soal pilihan ganda dan 5 soal essay dengan teliti! Isi Nama Lengkap dan NIM terlebih dahulu sebelum mengerjakan.
+      </div>
+    </section>
+
+    <!-- BAGIAN A: PILIHAN GANDA -->
+    <section class="section">
+      <h2 class="section-title">
+        📋 Bagian A: Pilihan Ganda
+        <span class="badge">10 soal × 10 poin</span>
+      </h2>
+
+      <!-- Soal 1 -->
+      <div class="question" data-correct="b">
+        <div class="q-head">
+          <div class="q-num">1</div>
+          <div class="q-text">Secara etimologis, kata "kurikulum" berasal dari bahasa Latin <em>curriculum</em> yang bermakna...</div>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q1" value="a"> Kumpulan buku pelajaran yang harus dibaca siswa</label>
+          <label><input type="radio" name="q1" value="b"> Jalan yang harus ditempuh (<em>a running course</em>)</label>
+          <label><input type="radio" name="q1" value="c"> Rencana pembelajaran yang disusun oleh guru</label>
+          <label><input type="radio" name="q1" value="d"> Daftar nilai dan prestasi akademik siswa</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Soal 2 -->
+      <div class="question" data-correct="c">
+        <div class="q-head">
+          <div class="q-num">2</div>
+          <div class="q-text">Menurut UU No. 20 Tahun 2003 tentang Sistem Pendidikan Nasional, kurikulum diselenggarakan sebagai pedoman untuk mencapai...</div>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q2" value="a"> Target kelulusan siswa secara nasional</label>
+          <label><input type="radio" name="q2" value="b"> Standar internasional pendidikan</label>
+          <label><input type="radio" name="q2" value="c"> Tujuan pendidikan tertentu</label>
+          <label><input type="radio" name="q2" value="d"> Kebutuhan pasar kerja global</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Soal 3 -->
+      <div class="question" data-correct="a">
+        <div class="q-head">
+          <div class="q-num">3</div>
+          <div class="q-text">Karakteristik utama kurikulum bahasa Inggris yang membedakannya dari mata pelajaran lain adalah...</div>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q3" value="a"> Berbasis kompetensi komunikatif melalui integrasi empat keterampilan bahasa</label>
+          <label><input type="radio" name="q3" value="b"> Menekankan hafalan kosakata dan tata bahasa</label>
+          <label><input type="radio" name="q3" value="c"> Fokus pada penerjemahan teks sastra</label>
+          <label><input type="radio" name="q3" value="d"> Menggunakan bahasa ibu sebagai pengantar utama</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Soal 4 -->
+      <div class="question" data-correct="d">
+        <div class="q-head">
+          <div class="q-num">4</div>
+          <div class="q-text">Menurut Oliva & Gordon (2013), berikut ini yang <strong>BUKAN</strong> merupakan komponen utama kurikulum adalah...</div>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q4" value="a"> Tujuan (Aims, Goals, Objectives)</label>
+          <label><input type="radio" name="q4" value="b"> Isi/Materi (Content)</label>
+          <label><input type="radio" name="q4" value="c"> Evaluasi (Evaluation)</label>
+          <label><input type="radio" name="q4" value="d"> Sarana dan prasarana sekolah</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Soal 5 -->
+      <div class="question" data-correct="b">
+        <div class="q-head">
+          <div class="q-num">5</div>
+          <div class="q-text">Menurut Tomlinson (2011), proses memodifikasi materi ajar yang sudah ada agar lebih sesuai dengan kebutuhan peserta didik disebut...</div>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q5" value="a"> Writing</label>
+          <label><input type="radio" name="q5" value="b"> Adapting</label>
+          <label><input type="radio" name="q5" value="c"> Selecting</label>
+          <label><input type="radio" name="q5" value="d"> Adopting</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Soal 6 -->
+      <div class="question" data-correct="c">
+        <div class="q-head">
+          <div class="q-num">6</div>
+          <div class="q-text">Hubungan antara kurikulum dan materi ajar dapat digambarkan sebagai berikut...</div>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q6" value="a"> Kurikulum dan materi ajar adalah dua hal yang terpisah dan tidak berkaitan</label>
+          <label><input type="radio" name="q6" value="b"> Materi ajar menentukan isi dan tujuan kurikulum</label>
+          <label><input type="radio" name="q6" value="c"> Kurikulum sebagai pedoman, materi ajar sebagai alat operasional</label>
+          <label><input type="radio" name="q6" value="d"> Materi ajar lebih penting daripada kurikulum dalam pendidikan</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Soal 7 -->
+      <div class="question" data-correct="a">
+        <div class="q-head">
+          <div class="q-num">7</div>
+          <div class="q-text">Dalam konteks Indonesia, pengembangan materi ajar bahasa Inggris menjadi sangat penting karena beberapa alasan, <strong>KECUALI</strong>...</div>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q7" value="a"> Bahasa Inggris merupakan bahasa sehari-hari masyarakat Indonesia</label>
+          <label><input type="radio" name="q7" value="b"> Indonesia memiliki keragaman budaya dan bahasa daerah</label>
+          <label><input type="radio" name="q7" value="c"> Tuntutan keterampilan abad 21 dan literasi digital</label>
+          <label><input type="radio" name="q7" value="d"> Fleksibilitas Kurikulum Merdeka yang memberi otonomi guru</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Soal 8 -->
+      <div class="question" data-correct="b">
+        <div class="q-head">
+          <div class="q-num">8</div>
+          <div class="q-text">Empat keterampilan bahasa (<em>four language skills</em>) yang menjadi fokus utama dalam kurikulum bahasa Inggris adalah...</div>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q8" value="a"> Grammar, Vocabulary, Pronunciation, Spelling</label>
+          <label><input type="radio" name="q8" value="b"> Listening, Speaking, Reading, Writing</label>
+          <label><input type="radio" name="q8" value="c"> Input, Output, Interaction, Feedback</label>
+          <label><input type="radio" name="q8" value="d"> Phonology, Morphology, Syntax, Semantics</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Soal 9 -->
+      <div class="question" data-correct="c">
+        <div class="q-head">
+          <div class="q-num">9</div>
+          <div class="q-text">Status <em>English as a Foreign Language</em> (EFL) di Indonesia bermakna bahwa...</div>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q9" value="a"> Bahasa Inggris merupakan bahasa resmi kedua di Indonesia</label>
+          <label><input type="radio" name="q9" value="b"> Bahasa Inggris digunakan dalam komunikasi sehari-hari masyarakat</label>
+          <label><input type="radio" name="q9" value="c"> Bahasa Inggris bukan bahasa sehari-hari di lingkungan peserta didik</label>
+          <label><input type="radio" name="q9" value="d"> Bahasa Inggris telah menjadi bahasa ibu bagi sebagian besar masyarakat</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Soal 10 -->
+      <div class="question" data-correct="d">
+        <div class="q-head">
+          <div class="q-num">10</div>
+          <div class="q-text">Menurut Tomlinson (2011), pernyataan "Materials development is both a science and an art" mengandung makna bahwa pengembangan materi ajar...</div>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q10" value="a"> Hanya bergantung pada intuisi dan kreativitas guru semata</label>
+          <label><input type="radio" name="q10" value="b"> Harus mengikuti rumus baku tanpa ada ruang improvisasi</label>
+          <label><input type="radio" name="q10" value="c"> Merupakan kegiatan yang sepenuhnya ditentukan oleh kebijakan pemerintah</label>
+          <label><input type="radio" name="q10" value="d"> Harus didasari teori dan riset, namun juga dibentuk oleh intuisi, pengalaman, dan kreativitas guru</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- BAGIAN B: ESSAY -->
+    <section class="section">
+      <h2 class="section-title">
+        ✍️ Bagian B: Essay
+        <span class="badge">5 soal × 20 poin</span>
+      </h2>
+
+      <div class="essay-item">
+        <div class="q-head">
+          <div class="q-num">1</div>
+          <div class="q-text">Jelaskan pengertian kurikulum dari perspektif etimologis dan menurut UU No. 20 Tahun 2003! Berikan pula contoh dimensi pengertian kurikulum (sebagai subjek, pengalaman belajar, dan rencana pembelajaran)!</div>
+        </div>
+        <textarea name="essay1" placeholder="Tuliskan jawaban Anda di sini..."></textarea>
+        <div class="rubric">💡 Rubrik: Kelengkapan definisi (8 poin), ketepatan rujukan UU (6 poin), contoh dimensi (6 poin)</div>
+      </div>
+
+      <div class="essay-item">
+        <div class="q-head">
+          <div class="q-num">2</div>
+          <div class="q-text">Uraikan empat komponen utama kurikulum menurut Oliva & Gordon (2013), yaitu tujuan, isi/materi, organisasi pengalaman belajar, dan evaluasi! Jelaskan bagaimana keempat komponen tersebut saling berkaitan secara sistemik!</div>
+        </div>
+        <textarea name="essay2" placeholder="Tuliskan jawaban Anda di sini..."></textarea>
+        <div class="rubric">💡 Rubrik: Uraian 4 komponen (10 poin), analisis keterkaitan sistemik (10 poin)</div>
+      </div>
+
+      <div class="essay-item">
+        <div class="q-head">
+          <div class="q-num">3</div>
+          <div class="q-text">Analisislah perbedaan mendasar antara kurikulum dan materi ajar! Jelaskan pula bagaimana hubungan keduanya dalam implementasi pembelajaran bahasa Inggris di kelas!</div>
+        </div>
+        <textarea name="essay3" placeholder="Tuliskan jawaban Anda di sini..."></textarea>
+        <div class="rubric">💡 Rubrik: Perbedaan (10 poin), analisis hubungan dalam implementasi (10 poin)</div>
+      </div>
+
+      <div class="essay-item">
+        <div class="q-head">
+          <div class="q-num">4</div>
+          <div class="q-text">Menurut Tomlinson (2011), pengembangan materi ajar mencakup empat ruang lingkup: <em>writing, selecting, adapting,</em> dan <em>adopting</em>. Jelaskan masing-masing ruang lingkup tersebut dan berikan contoh konkret penerapannya dalam pengembangan materi bahasa Inggris!</div>
+        </div>
+        <textarea name="essay4" placeholder="Tuliskan jawaban Anda di sini..."></textarea>
+        <div class="rubric">💡 Rubrik: Penjelasan 4 ruang lingkup (12 poin), contoh konkret (8 poin)</div>
+      </div>
+
+      <div class="essay-item">
+        <div class="q-head">
+          <div class="q-num">5</div>
+          <div class="q-text">Mengapa pengembangan materi ajar bahasa Inggris di Indonesia menjadi sangat penting dan strategis? Analisislah minimal lima alasan dengan mengaitkannya dengan konteks keragaman budaya, status EFL, Kurikulum Merdeka, tuntutan abad 21, dan pendidikan karakter!</div>
+        </div>
+        <textarea name="essay5" placeholder="Tuliskan jawaban Anda di sini..."></textarea>
+        <div class="rubric">💡 Rubrik: Kelengkapan 5 alasan (10 poin), kedalaman analisis kontekstual (10 poin)</div>
+      </div>
+    </section>
+
+    <!-- BUTTONS -->
+    <div class="btn-group">
+      <button type="button" class="btn btn-primary" onclick="submitUjian()">✉️ KIRIM JAWABAN & LIHAT HASIL</button>
+      <button type="button" class="btn btn-secondary" onclick="downloadPDF()">📥 UNDUH PDF LENGKAP</button>
+      <button type="button" class="btn btn-tertiary" onclick="downloadTXT()">📄 UNDUH SKOR (TXT)</button>
+      <button type="button" class="btn btn-danger" onclick="resetUjian()">🔄 MULAI ULANG</button>
+    </div>
+
+    <!-- COMPLETION -->
+    <div class="completion" id="completion">
+      <h3>🎉 Ujian Selesai!</h3>
+      <p>Selamat! Anda telah menyelesaikan Uji Formatif Bab 1. Silakan unduh hasil dalam format PDF atau TXT untuk dokumentasi.</p>
+    </div>
+
+  </form>
+
+  <!-- NAVIGATION -->
+  <div class="nav-bottom">
+    <a href="1.html" class="nav-btn">← Kembali ke Bab 1</a>
+    <a href="index.html" class="nav-btn">🏠 Beranda</a>
+    <a href="2.html" class="nav-btn primary">Lanjut ke Bab 2 →</a>
+  </div>
+
+</div>
+
+<footer>
+  <p><strong>Jumatul Hidayah, M.Pd</strong> — Fakultas Tarbiyah · IAIN Curup</p>
+  <p>© 2026 · English Curriculum and Material Development for Indonesian School · Hak Cipta Dilindungi Undang-Undang</p>
+  <p>Email: <a href="mailto:jumatulhidayah@iaincurup.ac.id">jumatulhidayah@iaincurup.ac.id</a></p>
+</footer>
+
+<a href="1.html" class="fab" title="Kembali ke Bab 1">📘</a>
+
+<script>
+  // Set tanggal hari ini otomatis
+  document.getElementById('tanggal').valueAsDate = new Date();
+
+  function submitUjian() {
+    const nama = document.getElementById('nama').value.trim();
+    const nim = document.getElementById('nim').value.trim();
+
+    if (!nama || !nim) {
+      alert('⚠️ Harap isi Nama Lengkap dan NIM terlebih dahulu!');
+      document.getElementById('nama').focus();
+      return;
+    }
+
+    // === Hitung Skor PG ===
+    const questions = document.querySelectorAll('.question');
+    let pgScore = 0;
+    let pgAnswered = 0;
+
+    questions.forEach((q) => {
+      const correct = q.getAttribute('data-correct');
+      const selected = q.querySelector('input[type="radio"]:checked');
+      const feedback = q.querySelector('.feedback');
+
+      if (selected) {
+        pgAnswered++;
+        if (selected.value === correct) {
+          pgScore += 10;
+          feedback.className = 'feedback correct';
+          feedback.innerHTML = '✔ <strong>Benar (+10 poin)</strong>';
+        } else {
+          feedback.className = 'feedback incorrect';
+          feedback.innerHTML = '✘ <strong>Kurang tepat.</strong> Jawaban benar: <strong>' + correct.toUpperCase() + '</strong>';
+        }
+        feedback.style.display = 'block';
+      } else {
+        feedback.className = 'feedback incorrect';
+        feedback.innerHTML = '⚠ <strong>Belum dijawab</strong> (0 poin)';
+        feedback.style.display = 'block';
+      }
+    });
+
+    // === Hitung Skor Essay (self-assessment berdasarkan panjang jawaban) ===
+    const essays = document.querySelectorAll('.essay-item textarea');
+    let essayScore = 0;
+    const essayDetails = [];
+
+    essays.forEach((ta, idx) => {
+      const wordCount = ta.value.trim().split(/\s+/).filter(w => w.length > 0).length;
+      let score = 0;
+      let评语 = '';
+
+      if (wordCount === 0) {
+        score = 0;评语 = 'Belum dijawab';
+      } else if (wordCount < 30) {
+        score = 6;评语 = 'Jawaban sangat singkat';
+      } else if (wordCount < 80) {
+        score = 12;评语 = 'Jawaban cukup';
+      } else if (wordCount < 150) {
+        score = 16;评语 = 'Jawaban baik';
+      } else {
+        score = 20;评语 = 'Jawaban komprehensif';
+      }
+
+      essayScore += score;
+      essayDetails.push({ no: idx + 1, words: wordCount, score,评语 });
+    });
+
+    // === Update Score Panel ===
+    const finalScore = pgScore + essayScore;
+    document.getElementById('pgScore').textContent = pgScore;
+    document.getElementById('essayScore').textContent = essayScore;
+    document.getElementById('finalScore').textContent = finalScore;
+
+    let status = '', statusColor = '#ffc107';
+    const pct = (finalScore / 200) * 100;
+    if (pct >= 85) { status = '🌟 Istimewa'; statusColor = '#4caf50'; }
+    else if (pct >= 70) { status = '👍 Baik'; statusColor = '#8bc34a'; }
+    else if (pct >= 55) { status = '📖 Cukup'; statusColor = '#ffc107'; }
+    else if (pct >= 40) { status = '💪 Perlu Perbaikan'; statusColor = '#ff9800'; }
+    else { status = '📚 Belajar Lagi'; statusColor = '#f44336'; }
+
+    const statusEl = document.getElementById('statusScore');
+    statusEl.textContent = status;
+    statusEl.style.color = statusColor;
+
+    // Simpan data untuk export
+    window.ujianData = {
+      nama, nim,
+      tanggal: document.getElementById('tanggal').value,
+      fakultas: document.getElementById('fakultas').value,
+      prodi: document.getElementById('prodi').value,
+      semester: document.getElementById('semester').value,
+      kelas: document.getElementById('kelas').value,
+      pgScore, essayScore, finalScore, status, pct,
+      essayDetails
+    };
+
+    // Tampilkan completion
+    document.getElementById('completion').style.display = 'block';
+    document.getElementById('completion').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function downloadPDF() {
+    if (!window.ujianData) {
+      alert('⚠️ Silakan klik "KIRIM JAWABAN & LIHAT HASIL" terlebih dahulu!');
+      return;
+    }
+    window.print();
+  }
+
+  function downloadTXT() {
+    if (!window.ujianData) {
+      alert('⚠️ Silakan klik "KIRIM JAWABAN & LIHAT HASIL" terlebih dahulu!');
+      return;
+    }
+    const d = window.ujianData;
+    let txt = '========================================\n';
+    txt += '  UJI FORMATIF BAB 1\n';
+    txt += '  English Curriculum and Material Development\n';
+    txt += '========================================\n\n';
+    txt += 'IDENTITAS MAHASISWA\n';
+    txt += '-------------------\n';
+    txt += 'Nama     : ' + d.nama + '\n';
+    txt += 'NIM      : ' + d.nim + '\n';
+    txt += 'Tanggal  : ' + d.tanggal + '\n';
+    txt += 'Fakultas : ' + d.fakultas + '\n';
+    txt += 'Prodi    : ' + d.prodi + '\n';
+    txt += 'Semester : ' + d.semester + '\n';
+    txt += 'Kelas    : ' + d.kelas + '\n\n';
+    txt += 'HASIL PENILAIAN\n';
+    txt += '---------------\n';
+    txt += 'Skor PG     : ' + d.pgScore + ' / 100\n';
+    txt += 'Skor Essay  : ' + d.essayScore + ' / 100\n';
+    txt += 'SKOR AKHIR  : ' + d.finalScore + ' / 200\n';
+    txt += 'Persentase  : ' + d.pct.toFixed(1) + '%\n';
+    txt += 'Status      : ' + d.status + '\n\n';
+    txt += 'DETAIL ESSAY\n';
+    txt += '------------\n';
+    d.essayDetails.forEach(e => {
+      txt += 'Essay ' + e.no + ': ' + e.words + ' kata | Skor: ' + e.score + '/20 | ' + e.评语 + '\n';
+    });
+    txt += '\n========================================\n';
+    txt += 'Penulis: Jumatul Hidayah, M.Pd\n';
+    txt += 'Fakultas Tarbiyah IAIN Curup\n';
+    txt += '© 2026\n';
+
+    const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Uji-Formatif-Bab1_' + d.nim + '.txt';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function resetUjian() {
+    if (!confirm('⚠️ Yakin ingin mengulang ujian? Semua jawaban akan dihapus.')) return;
+    document.getElementById('ujianForm').reset();
+    document.getElementById('tanggal').valueAsDate = new Date();
+    document.querySelectorAll('.feedback').forEach(f => f.style.display = 'none');
+    document.getElementById('pgScore').textContent = '0';
+    document.getElementById('essayScore').textContent = '0';
+    document.getElementById('finalScore').textContent = '0';
+    document.getElementById('statusScore').textContent = '—';
+    document.getElementById('statusScore').style.color = '#ffc107';
+    document.getElementById('completion').style.display = 'none';
+    window.ujianData = null;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>

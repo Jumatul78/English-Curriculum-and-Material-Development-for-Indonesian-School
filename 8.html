@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UTS - English Curriculum and Material Development</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+    color: #e8eef3;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+  .container { max-width: 1000px; margin: 0 auto; padding: 30px 20px; }
+
+  .header {
+    text-align: center;
+    padding: 40px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 30px;
+  }
+  .header .tag {
+    display: inline-block;
+    background: rgba(255,193,7,0.15);
+    color: #ffc107;
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+  .header h1 {
+    font-size: 2.2rem;
+    background: linear-gradient(90deg, #ffc107, #ff9800);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+  }
+  .header .subtitle {
+    color: #b0c4d4;
+    font-size: 1rem;
+    max-width: 700px;
+    margin: 0 auto 15px;
+  }
+  .header .topic {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,193,7,0.2);
+    border-radius: 10px;
+    padding: 15px 20px;
+    margin-top: 20px;
+    font-size: 0.9rem;
+    color: #cfd8dc;
+  }
+  .header .topic strong { color: #ffc107; }
+  .header .exam-info {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+    background: rgba(255,193,7,0.05);
+    padding: 15px 20px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,193,7,0.15);
+  }
+  .header .exam-info span {
+    color: #b0c4d4;
+    font-size: 0.9rem;
+  }
+  .header .exam-info strong { color: #ffc107; }
+
+  .score-panel {
+    background: linear-gradient(135deg, rgba(255,193,7,0.1), rgba(255,152,0,0.05));
+    border: 2px solid #ffc107;
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    text-align: center;
+  }
+  .score-item {
+    background: rgba(0,0,0,0.2);
+    padding: 15px;
+    border-radius: 10px;
+  }
+  .score-item .label {
+    color: #b0c4d4;
+    font-size: 0.85rem;
+    margin-bottom: 5px;
+  }
+  .score-item .value {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #ffc107;
+  }
+  .score-item .sub {
+    color: #90a4ae;
+    font-size: 0.8rem;
+  }
+
+  .section {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 30px;
+    margin-bottom: 30px;
+  }
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #ffc107;
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid rgba(255,193,7,0.3);
+    flex-wrap: wrap;
+  }
+  .section-title .badge {
+    background: #ffc107;
+    color: #0f2027;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .section-title .badge-red {
+    background: #f44336;
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .identity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+  }
+  .form-group label {
+    color: #b0c4d4;
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .form-group label .req { color: #f44336; }
+  .form-group input,
+  .form-group select {
+    background: rgba(0,0,0,0.2);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #e8eef3;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+  .form-group input:focus,
+  .form-group select:focus {
+    outline: none;
+    border-color: #ffc107;
+    background: rgba(0,0,0,0.3);
+  }
+  .form-group select option { background: #203a43; }
+
+  .warning-box {
+    background: rgba(255,152,0,0.1);
+    border-left: 4px solid #ff9800;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-top: 20px;
+    color: #ffe0b2;
+    font-size: 0.9rem;
+  }
+
+  .question {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 22px;
+  }
+  .question .q-head {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .question .q-num {
+    background: #ffc107;
+    color: #0f2027;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+    font-size: 0.9rem;
+  }
+  .question .q-text {
+    color: #fff;
+    font-weight: 500;
+    flex: 1;
+  }
+  .question .q-text .narasi {
+    display: block;
+    background: rgba(79,195,247,0.06);
+    border-left: 3px solid #4fc3f7;
+    padding: 12px 16px;
+    margin: 8px 0 12px 0;
+    font-weight: 400;
+    font-style: italic;
+    color: #b0c4d4;
+    font-size: 0.92rem;
+    border-radius: 0 8px 8px 0;
+  }
+  .question .q-text .narasi strong { color: #4fc3f7; font-style: normal; }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-left: 48px;
+  }
+  .options label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: rgba(255,255,255,0.03);
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+    color: #cfd8dc;
+  }
+  .options label:hover {
+    background: rgba(255,193,7,0.1);
+    border-color: rgba(255,193,7,0.3);
+  }
+  .options input[type="radio"] {
+    margin-top: 3px;
+    accent-color: #ffc107;
+  }
+  .feedback {
+    display: none;
+    margin: 12px 0 0 48px;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+  }
+  .feedback.correct {
+    background: rgba(76,175,80,0.15);
+    border-left: 3px solid #4caf50;
+    color: #a5d6a7;
+  }
+  .feedback.incorrect {
+    background: rgba(244,67,54,0.15);
+    border-left: 3px solid #f44336;
+    color: #ef9a9a;
+  }
+
+  .essay-item {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 18px;
+  }
+  .essay-item .q-head {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .essay-item .q-num {
+    background: #4fc3f7;
+    color: #0f2027;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+    font-size: 0.9rem;
+  }
+  .essay-item .q-text {
+    color: #fff;
+    font-weight: 500;
+    flex: 1;
+  }
+  .essay-item .q-text .narasi {
+    display: block;
+    background: rgba(79,195,247,0.06);
+    border-left: 3px solid #4fc3f7;
+    padding: 12px 16px;
+    margin: 8px 0 12px 0;
+    font-weight: 400;
+    font-style: italic;
+    color: #b0c4d4;
+    font-size: 0.92rem;
+    border-radius: 0 8px 8px 0;
+  }
+  .essay-item textarea {
+    width: 100%;
+    min-height: 130px;
+    background: rgba(0,0,0,0.2);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #e8eef3;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    resize: vertical;
+    transition: all 0.2s;
+  }
+  .essay-item textarea:focus {
+    outline: none;
+    border-color: #4fc3f7;
+  }
+  .essay-item .rubric {
+    margin-top: 10px;
+    font-size: 0.85rem;
+    color: #90a4ae;
+    font-style: italic;
+  }
+
+  .btn-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin: 30px 0;
+  }
+  .btn {
+    padding: 14px 20px;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary {
+    background: linear-gradient(90deg, #ffc107, #ff9800);
+    color: #0f2027;
+  }
+  .btn-secondary {
+    background: rgba(79,195,247,0.15);
+    color: #4fc3f7;
+    border: 1px solid rgba(79,195,247,0.3);
+  }
+  .btn-tertiary {
+    background: rgba(255,255,255,0.05);
+    color: #b0c4d4;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .btn-danger {
+    background: rgba(244,67,54,0.15);
+    color: #ef9a9a;
+    border: 1px solid rgba(244,67,54,0.3);
+  }
+
+  .completion {
+    display: none;
+    background: linear-gradient(135deg, rgba(76,175,80,0.15), rgba(76,175,80,0.05));
+    border: 2px solid #4caf50;
+    border-radius: 14px;
+    padding: 30px;
+    text-align: center;
+    margin: 30px 0;
+  }
+  .completion h3 {
+    color: #4caf50;
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+  }
+  .completion p { color: #cfd8dc; }
+
+  .nav-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 30px 0;
+    flex-wrap: wrap;
+  }
+  .nav-btn {
+    flex: 1;
+    min-width: 200px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,193,7,0.3);
+    color: #ffc107;
+    padding: 15px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.3s;
+    font-weight: 600;
+  }
+  .nav-btn:hover {
+    background: rgba(255,193,7,0.15);
+    transform: translateY(-2px);
+  }
+  .nav-btn.primary {
+    background: linear-gradient(90deg, #ffc107, #ff9800);
+    color: #0f2027;
+    border: none;
+  }
+  .nav-btn.uas-btn {
+    background: linear-gradient(135deg, #b71c1c, #d32f2f);
+    color: #fff;
+    border: none;
+  }
+  .nav-btn.uas-btn:hover {
+    background: linear-gradient(135deg, #c62828, #e53935);
+  }
+
+  footer {
+    text-align: center;
+    padding: 30px 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    color: #90a4ae;
+    font-size: 0.9rem;
+    margin-top: 40px;
+  }
+  footer strong { color: #ffc107; }
+  footer a { color: #4fc3f7; text-decoration: none; }
+
+  .fab {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: linear-gradient(135deg, #ffc107, #ff9800);
+    color: #0f2027;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    text-decoration: none;
+    box-shadow: 0 8px 25px rgba(255,193,7,0.4);
+    transition: transform 0.2s;
+    z-index: 100;
+  }
+  .fab:hover { transform: scale(1.1); }
+
+  @media print {
+    body { background: white; color: black; }
+    .container { max-width: 100%; padding: 10px; }
+    .section, .question, .essay-item {
+      background: white;
+      border: 1px solid #ccc;
+      color: black;
+      break-inside: avoid;
+    }
+    .btn-group, .fab, .nav-bottom, .warning-box { display: none !important; }
+    .header h1, .section-title, .score-item .value {
+      -webkit-text-fill-color: #000;
+      color: #000;
+    }
+    .options label, .form-group input, .form-group select, .essay-item textarea {
+      background: white;
+      color: black;
+      border: 1px solid #999;
+    }
+    .feedback { display: block !important; }
+  }
+
+  @media (max-width: 600px) {
+    .header h1 { font-size: 1.5rem; }
+    .section { padding: 20px; }
+    .options { margin-left: 0; }
+    .feedback { margin-left: 0; }
+    .question .q-num { width: 30px; height: 30px; font-size: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <header class="header">
+    <span class="tag">✧ UJIAN TENGAH SEMESTER ✧</span>
+    <h1>📝 Ujian Tengah Semester (UTS)</h1>
+    <p class="subtitle">English Curriculum and Material Development for Indonesian School</p>
+    <div class="topic">
+      <strong>Materi Ujian:</strong> Bab 1 (Konsep Dasar Kurikulum) · Bab 2 (Landasan Pengembangan Kurikulum) · Bab 3 (Analisis Kebutuhan) · Bab 4 (Model Desain Kurikulum) · Bab 5 (Prinsip Pengembangan Materi) · Bab 6 (Jenis-Jenis Materi Ajar) · Bab 7 (Pengembangan Materi Berbasis Keterampilan)
+    </div>
+    <div class="exam-info">
+      <span>📋 <strong>Soal PG:</strong> 20 soal × 4 poin = 80</span>
+      <span>✍️ <strong>Essay:</strong> 5 soal × 20 poin = 100</span>
+      <span>🎯 <strong>Total Skor:</strong> 180</span>
+      <span>⏱️ <strong>Waktu:</strong> 120 Menit</span>
+    </div>
+  </header>
+
+  <!-- SCORE PANEL -->
+  <div class="score-panel">
+    <div class="score-item">
+      <div class="label">Skor Akhir</div>
+      <div class="value" id="finalScore">0</div>
+      <div class="sub">dari 180</div>
+    </div>
+    <div class="score-item">
+      <div class="label">📋 PG</div>
+      <div class="value" id="pgScore">0</div>
+      <div class="sub">/ 80</div>
+    </div>
+    <div class="score-item">
+      <div class="label">✍️ Essay</div>
+      <div class="value" id="essayScore">0</div>
+      <div class="sub">/ 100</div>
+    </div>
+    <div class="score-item">
+      <div class="label">Status</div>
+      <div class="value" id="statusScore" style="font-size:1.2rem;">—</div>
+      <div class="sub">Belum dinilai</div>
+    </div>
+  </div>
+
+  <form id="ujianForm">
+
+    <!-- IDENTITAS -->
+    <section class="section">
+      <h2 class="section-title">📋 Identitas Mahasiswa</h2>
+      <div class="identity-grid">
+        <div class="form-group">
+          <label>Nama Lengkap <span class="req">*</span></label>
+          <input type="text" id="nama" required>
+        </div>
+        <div class="form-group">
+          <label>NIM <span class="req">*</span></label>
+          <input type="text" id="nim" required>
+        </div>
+        <div class="form-group">
+          <label>📅 Tanggal Ujian</label>
+          <input type="date" id="tanggal">
+        </div>
+        <div class="form-group">
+          <label>Fakultas</label>
+          <input type="text" id="fakultas" value="Fakultas Tarbiyah" placeholder="Fakultas Tarbiyah">
+        </div>
+        <div class="form-group">
+          <label>Program Studi</label>
+          <select id="prodi">
+            <option>Pendidikan Bahasa Inggris</option>
+            <option>Tarbiyah</option>
+            <option>PAI</option>
+            <option>PGMI</option>
+            <option>Lainnya</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Semester</label>
+          <select id="semester">
+            <option>Semester 1</option>
+            <option>Semester 2</option>
+            <option>Semester 3</option>
+            <option>Semester 4</option>
+            <option>Semester 5</option>
+            <option>Semester 6</option>
+            <option>Semester 7</option>
+            <option>Semester 8</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Kelas</label>
+          <input type="text" id="kelas" placeholder="Contoh: PBI 3A">
+        </div>
+      </div>
+      <div class="warning-box">
+        ⚠️ <strong>Perhatian:</strong> Bacalah setiap soal dengan teliti. Jawablah 20 soal pilihan ganda dan 5 soal essay. Isi Nama Lengkap dan NIM terlebih dahulu sebelum mengerjakan.
+      </div>
+    </section>
+
+    <!-- BAGIAN A: PILIHAN GANDA HOTS -->
+    <section class="section">
+      <h2 class="section-title">
+        📋 Bagian A: Pilihan Ganda (HOTS)
+        <span class="badge">20 soal × 4 poin</span>
+      </h2>
+
+      <!-- Soal 1 -->
+      <div class="question" data-correct="c">
+        <div class="q-head">
+          <div class="q-num">1</div>
+          <div class="q-text">
+            <span class="narasi"><strong>Kasus:</strong> Sebuah SMA di daerah pedesaan Jawa Tengah ingin mengembangkan kurikulum bahasa Inggris yang sesuai dengan kebutuhan peserta didiknya. Sebagian besar peserta didik bercita-cita menjadi petani atau wiraswasta, namun ada pula yang ingin melanjutkan ke perguruan tinggi. Guru bahasa Inggris di sekolah tersebut ingin merancang materi yang relevan dengan kedua kelompok ini.</span>
+            Pendekatan pengembangan kurikulum yang paling tepat untuk situasi ini adalah...
+          </div>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q1" value="a"> Menerapkan kurikulum nasional secara kaku tanpa modifikasi</label>
+          <label><input type="radio" name="q1" value="b"> Menggunakan hanya buku teks dari penerbit nasional</label>
+          <label><input type="radio" name="q1" value="c"> Melakukan analisis kebutuhan dan mengembangkan materi kontekstual yang mengakomodasi kedua kelompok</label>
+          <label><input type="radio" name="q1" value="d"> Memisahkan peserta didik menjadi dua kelas berdasarkan cita-cita mereka</label>
+          <label><input type="radio" name="q1" value="e"> Menggunakan kurikulum dari negara maju tanpa adaptasi</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Soal 2 -->
+      <div class="question" data-correct="d">
+        <div class="q-head">
+          <div class="q-num">2</div>
+          <div class="q-text">
+            <span class="narasi"><strong>Teori:</strong> Menurut Ornstein & Hunkins (2018), "Philosophy is the foundation of education; curriculum is the vehicle through which philosophy is realized."</span>
+            Jika seorang pengembang kurikulum menganut aliran progresivisme, maka kurikulum bahasa Inggris yang dikembangkan akan menekankan pada...
+          </div>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q2" value="a"> Penguasaan tata bahasa dan struktur kalimat secara mendalam</label>
+          <label><input type="radio" name="q2" value="b"> Penghafalan kosakata dan latihan berulang-ulang</label>
+          <label><input type="radio" name="q2" value="c"> Pembelajaran yang berpusat pada guru dengan pengajaran eksplisit</label>
+          <label><input type="radio" name="q2" value="d"> Pengalaman belajar yang berpusat pada peserta didik dan kontekstual</label>
+          <label><input type="radio" name="q2" value="e"> Penggunaan metode penerjemahan teks-teks klasik</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Soal 3 -->
+      <div class="question" data-correct="b">
+        <div class="q-head">
+          <div class="q-num">3</div>
+          <div class="q-text">
+            <span class="narasi"><strong>Kasus:</strong> Di sebuah pesantren modern, kurikulum bahasa Inggris dirancang untuk mengintegrasikan nilai-nilai Islam dan kearifan lokal. Materi ajar tidak hanya mengajarkan keterampilan berbahasa, tetapi juga menanamkan karakter dan pemahaman tentang budaya lokal.</span>
+            Landasan yang paling dominan dalam pengembangan kurikulum di pesantren tersebut adalah...
+          </div>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q3" value="a"> Landasan filosofis perennialisme</label>
+          <label><input type="radio" name="q3" value="b"> Landasan sosial-budaya</label>
+          <label><input type="radio" name="q3" value="c"> Landasan psikologis behaviorisme</label>
+          <label><input type="radio" name="q3" value="d"> Landasan ilmiah strukturalisme</label>
+          <label><input type="radio" name="q3" value="e"> Landasan filosofis esensialisme</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Soal 4 -->
+      <div class="question" data-correct="a">
+        <div class="q-head">
+          <div class="q-num">4</div>
+          <div class="q-text">
+            <span class="narasi"><strong>Teori:</strong> Hutchinson & Waters (1987) membagi analisis kebutuhan menjadi target needs dan learning needs. Target needs terdiri dari necessities, lacks, dan wants.</span>
+            Seorang guru melakukan survei dan menemukan bahwa peserta didiknya ingin belajar bahasa Inggris untuk dapat berkomunikasi dengan wisatawan asing di daerah pariwisata. Keinginan ini termasuk dalam komponen...
+          </div>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q4" value="a"> Wants</label>
+          <label><input type="radio" name="q4" value="b"> Necessities</label>
+          <label><input type="radio" name="q4" value="c"> Lacks</label>
+          <label><input type="radio" name="q4" value="d"> Learning needs</label>
+          <label><input type="radio" name="q4" value="e"> Target situation</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Soal 5 -->
+      <div class="question" data-correct="e">
+        <div class="q-head">
+          <div class="q-num">5</div>
+          <div class="q-text">
+            <span class="narasi"><strong>Kasus:</strong> Seorang guru bahasa Inggris di SMK jurusan Perhotelan ingin mengembangkan materi ajar yang sesuai dengan kebutuhan dunia kerja di bidang perhotelan. Ia melakukan observasi di hotel-hotel berbintang dan mewawancarai manajer HRD.</span>
+            Jenis analisis kebutuhan yang dilakukan guru tersebut adalah analisis kebutuhan...
+          </div>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q5" value="a"> Subjektif</label>
+          <label><input type="radio" name="q5" value="b"> Objektif</label>
+          <label><input type="radio" name="q5" value="c"> Learning needs</label>
+          <label><input type="radio" name="q5" value="d"> Present situation</label>
+          <label><input type="radio" name="q5" value="e"> Target situation analysis</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Soal 6 -->
+      <div class="question" data-correct="b">
+        <div class="q-head">
+          <div class="q-num">6</div>
+          <div class="q-text">
+            <span class="narasi"><strong>Teori:</strong> Model pengembangan kurikulum Tyler (1949) dikenal dengan empat pertanyaan fundamental: (1) Tujuan pendidikan apa yang ingin dicapai? (2) Pengalaman belajar apa yang dapat membantu mencapai tujuan? (3) Bagaimana pengalaman belajar tersebut diorganisasikan? (4) Bagaimana mengevaluasi pencapaian tujuan?</span>
+            Seorang pengembang kurikulum yang menggunakan model Tyler akan memulai proses pengembangan dengan...
+          </div>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q6" value="a"> Menentukan materi yang akan diajarkan</label>
+          <label><input type="radio" name="q6" value="b"> Merumuskan tujuan pembelajaran</label>
+          <label><input type="radio" name="q6" value="c"> Memilih metode pembelajaran</label>
+          <label><input type="radio" name="q6" value="d"> Mengembangkan instrumen evaluasi</label>
+          <label><input type="radio" name="q6" value="e"> Menganalisis kebutuhan peserta didik</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Soal 7 -->
+      <div class="question" data-correct="d">
+        <div class="q-head">
+          <div class="q-num">7</div>
+          <div class="q-text">
+            <span class="narasi"><strong>Kasus:</strong> Di sebuah sekolah internasional di Indonesia, kurikulum bahasa Inggris menggunakan pendekatan CLIL (Content and Language Integrated Learning) di mana peserta didik belajar sains dan matematika dalam bahasa Inggris.</span>
+            Pendekatan ini mencerminkan integrasi antara...
+          </div>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q7" value="a"> Landasan filosofis dan psikologis</label>
+          <label><input type="radio" name="q7" value="b"> Landasan psikologis dan sosial-budaya</label>
+          <label><input type="radio" name="q7" value="c"> Landasan filosofis dan ilmiah</label>
+          <label><input type="radio" name="q7" value="d"> Pembelajaran bahasa dan pembelajaran konten</label>
+          <label><input type="radio" name="q7" value="e"> Pembelajaran formal dan non-formal</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Soal 8 -->
+      <div class="question" data-correct="c">
+        <div class="q-head">
+          <div class="q-num">8</div>
+          <div class="q-text">
+            <span class="narasi"><strong>Teori:</strong> Menurut Tomlinson (2011), pengembangan materi ajar mencakup writing, selecting, adapting, dan adopting.</span>
+            Seorang guru menemukan buku teks bahasa Inggris yang sudah ada, namun ia memodifikasi beberapa bagian agar lebih sesuai dengan konteks lokal peserta didiknya. Proses ini disebut...
+          </div>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q8" value="a"> Writing</label>
+          <label><input type="radio" name="q8" value="b"> Selecting</label>
+          <label><input type="radio" name="q8" value="c"> Adapting</label>
+          <label><input type="radio" name="q8" value="d"> Adopting</label>
+          <label><input type="radio" name="q8" value="e"> Evaluating</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Soal 9 -->
+      <div class="question" data-correct="a">
+        <div class="q-head">
+          <div class="q-num">9</div>
+          <div class="q-text">
+            <span class="narasi"><strong>Kasus:</strong> Seorang guru bahasa Inggris ingin mengembangkan materi listening comprehension untuk peserta didik kelas XI. Ia menyadari bahwa peserta didiknya memiliki tingkat pemahaman yang beragam, mulai dari yang sangat rendah hingga tinggi.</span>
+            Prinsip pengembangan materi yang paling tepat diterapkan guru tersebut adalah prinsip...
+          </div>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q9" value="a"> Diferensiasi dan keberagaman</label>
+          <label><input type="radio" name="q9" value="b"> Autentisitas</label>
+          <label><input type="radio" name="q9" value="c"> Relevansi</label>
+          <label><input type="radio" name="q9" value="d"> Kebermaknaan</label>
+          <label><input type="radio" name="q9" value="e"> Keseragaman</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Soal 10 -->
+      <div class="question" data-correct="b">
+        <div class="q-head">
+          <div class="q-num">10</div>
+          <div class="q-text">
+            <span class="narasi"><strong>Teori:</strong> Dalam pengembangan materi berbasis keterampilan bahasa, keempat keterampilan (listening, speaking, reading, writing) sebaiknya diajarkan secara terintegrasi.</span>
+            Sebuah materi ajar yang dirancang dengan aktivitas: mendengarkan dialog, kemudian berdiskusi tentang isi dialog, membaca teks terkait, dan menulis ringkasan, mencerminkan pendekatan...
+          </div>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q10" value="a"> Separated skills approach</label>
+          <label><input type="radio" name="q10" value="b"> Integrated skills approach</label>
+          <label><input type="radio" name="q10" value="c"> Grammar-based approach</label>
+          <label><input type="radio" name="q10" value="d"> Translation approach</label>
+          <label><input type="radio" name="q10" value="e"> Audio-lingual approach</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Soal 11 -->
+      <div class="question" data-correct="d">
+        <div class="q-head">
+          <div class="q-num">11</div>
+          <div class="q-text">
+            <span class="narasi"><strong>Kasus:</strong> Di sebuah SMP di Papua, guru bahasa Inggris menghadapi tantangan karena peserta didik memiliki latar belakang bahasa daerah yang berbeda-beda. Beberapa peserta didik bahkan belum terbiasa dengan bahasa Indonesia sebagai bahasa pengantar.</span>
+            Dalam mengembangkan materi ajar, guru tersebut sebaiknya mempertimbangkan landasan...
+          </div>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q11" value="a"> Filosofis perennialisme</label>
+          <label><input type="radio" name="q11" value="b"> Psikologis behaviorisme</label>
+          <label><input type="radio" name="q11" value="c"> Ilmiah strukturalisme</label>
+          <label><input type="radio" name="q11" value="d"> Sosial-budaya dengan memperhatikan keragaman linguistik</label>
+          <label><input type="radio" name="q11" value="e"> Psikologis kognitivisme murni</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Soal 12 -->
+      <div class="question" data-correct="c">
+        <div class="q-head">
+          <div class="q-num">12</div>
+          <div class="q-text">
+            <span class="narasi"><strong>Teori:</strong> Model kurikulum Taba (1962) dikenal dengan pendekatan "grassroots" yang menekankan partisipasi guru dalam pengembangan kurikulum.</span>
+            Perbedaan utama antara model Taba dan model Tyler adalah...
+          </div>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q12" value="a"> Model Taba berfokus pada evaluasi, Tyler pada tujuan</label>
+          <label><input type="radio" name="q12" value="b"> Model Taba menggunakan pendekatan top-down, Tyler bottom-up</label>
+          <label><input type="radio" name="q12" value="c"> Model Taba menggunakan pendekatan bottom-up (grassroots), Tyler top-down</label>
+          <label><input type="radio" name="q12" value="d"> Model Taba lebih menekankan pada materi, Tyler pada metode</label>
+          <label><input type="radio" name="q12" value="e"> Model Taba dan Tyler sama saja</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Soal 13 -->
+      <div class="question" data-correct="b">
+        <div class="q-head">
+          <div class="q-num">13</div>
+          <div class="q-text">
+            <span class="narasi"><strong>Kasus:</strong> Seorang guru ingin mengembangkan materi speaking untuk peserta didik SMA. Ia memutuskan untuk menggunakan video debat dari YouTube sebagai bahan ajar, kemudian meminta peserta didik untuk berdebat tentang isu-isu terkini.</span>
+            Pendekatan yang digunakan guru tersebut adalah...
+          </div>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q13" value="a"> Grammar Translation Method</label>
+          <label><input type="radio" name="q13" value="b"> Task-Based Language Teaching (TBLT)</label>
+          <label><input type="radio" name="q13" value="c"> Audio-Lingual Method</label>
+          <label><input type="radio" name="q13" value="d"> Silent Way</label>
+          <label><input type="radio" name="q13" value="e"> Total Physical Response</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Soal 14 -->
+      <div class="question" data-correct="a">
+        <div class="q-head">
+          <div class="q-num">14</div>
+          <div class="q-text">
+            <span class="narasi"><strong>Teori:</strong> Dalam konteks pengembangan kurikulum di Indonesia, Kurikulum Merdeka memberikan fleksibilitas bagi guru untuk mengembangkan materi yang kontekstual dan berpusat pada peserta didik.</span>
+            Implikasi Kurikulum Merdeka terhadap pengembangan materi ajar bahasa Inggris adalah...
+          </div>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q14" value="a"> Guru memiliki otonomi untuk mengembangkan materi sesuai kebutuhan peserta didik</label>
+          <label><input type="radio" name="q14" value="b"> Guru harus mengikuti buku teks yang ditentukan pemerintah secara ketat</label>
+          <label><input type="radio" name="q14" value="c"> Guru tidak perlu melakukan analisis kebutuhan karena sudah ditentukan</label>
+          <label><input type="radio" name="q14" value="d"> Materi ajar harus sama untuk semua sekolah di Indonesia</label>
+          <label><input type="radio" name="q14" value="e"> Guru hanya boleh menggunakan materi dari luar negeri</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Soal 15 -->
+      <div class="question" data-correct="e">
+        <div class="q-head">
+          <div class="q-num">15</div>
+          <div class="q-text">
+            <span class="narasi"><strong>Kasus:</strong> Sebuah buku teks bahasa Inggris untuk SMP memuat teks-teks tentang kehidupan di perkotaan, mall, dan transportasi modern. Namun, sebagian besar peserta didik di sekolah tersebut tinggal di daerah pedesaan dan belum pernah mengunjungi mall.</span>
+            Masalah utama dari buku teks tersebut adalah kurang memperhatikan prinsip...
+          </div>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q15" value="a"> Autentisitas</label>
+          <label><input type="radio" name="q15" value="b"> Keberagaman</label>
+          <label><input type="radio" name="q15" value="c"> Kemudahan</label>
+          <label><input type="radio" name="q15" value="d"> Keseragaman</label>
+          <label><input type="radio" name="q15" value="e"> Relevansi dan kontekstualitas</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Soal 16 -->
+      <div class="question" data-correct="c">
+        <div class="q-head">
+          <div class="q-num">16</div>
+          <div class="q-text">
+            <span class="narasi"><strong>Teori:</strong> Dalam analisis kebutuhan, terdapat perbedaan antara needs (kebutuhan), wants (keinginan), dan lacks (kekurangan).</span>
+            Seorang guru menemukan bahwa peserta didiknya mampu memahami teks bacaan (reading comprehension) dengan baik, tetapi masih kesulitan dalam menulis esai akademik. Hal ini menunjukkan adanya...
+          </div>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q16" value="a"> Needs yang tinggi</label>
+          <label><input type="radio" name="q16" value="b"> Wants yang tinggi</label>
+          <label><input type="radio" name="q16" value="c"> Lacks dalam keterampilan menulis</label>
+          <label><input type="radio" name="q16" value="d"> Learning needs yang rendah</label>
+          <label><input type="radio" name="q16" value="e"> Necessities yang tidak terpenuhi</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Soal 17 -->
+      <div class="question" data-correct="b">
+        <div class="q-head">
+          <div class="q-num">17</div>
+          <div class="q-text">
+            <span class="narasi"><strong>Kasus:</strong> Seorang guru bahasa Inggris di SMA ingin mengembangkan materi reading comprehension. Ia memilih teks-teks dari surat kabar dan majalah berbahasa Inggris yang autentik, bukan teks buatan (adapted text).</span>
+            Keputusan guru tersebut mencerminkan penerapan prinsip...
+          </div>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q17" value="a"> Simplifikasi</label>
+          <label><input type="radio" name="q17" value="b"> Autentisitas</label>
+          <label><input type="radio" name="q17" value="c"> Gradasi</label>
+          <label><input type="radio" name="q17" value="d"> Diferensiasi</label>
+          <label><input type="radio" name="q17" value="e"> Standardisasi</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Soal 18 -->
+      <div class="question" data-correct="d">
+        <div class="q-head">
+          <div class="q-num">18</div>
+          <div class="q-text">
+            <span class="narasi"><strong>Teori:</strong> Dalam pengembangan materi berbasis keterampilan bahasa, materi listening yang baik harus mempertimbangkan aspek top-down dan bottom-up processing.</span>
+            Aktivitas listening yang melatih bottom-up processing adalah...
+          </div>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q18" value="a"> Memprediksi isi percakapan dari judul</label>
+          <label><input type="radio" name="q18" value="b"> Mengidentifikasi topik utama pembicaraan</label>
+          <label><input type="radio" name="q18" value="c"> Menyimpulkan sikap pembicara</label>
+          <label><input type="radio" name="q18" value="d"> Mengidentifikasi kata-kata spesifik dan pengucapannya</label>
+          <label><input type="radio" name="q18" value="e"> Menghubungkan informasi dengan pengalaman pribadi</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Soal 19 -->
+      <div class="question" data-correct="a">
+        <div class="q-head">
+          <div class="q-num">19</div>
+          <div class="q-text">
+            <span class="narasi"><strong>Kasus:</strong> Di sebuah madrasah aliyah, kurikulum bahasa Inggris dikembangkan dengan mengintegrasikan nilai-nilai Islam dan kearifan lokal. Materi ajar memuat teks-teks tentang tokoh-tokoh Islam dan budaya lokal Indonesia.</span>
+            Pengembangan kurikulum ini mencerminkan implementasi dari...
+          </div>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q19" value="a"> Profil Pelajar Pancasila dan pendidikan karakter</label>
+          <label><input type="radio" name="q19" value="b"> Pendekatan komunikatif murni</label>
+          <label><input type="radio" name="q19" value="c"> Metode audiolingual</label>
+          <label><input type="radio" name="q19" value="d"> Pendekatan struktural</label>
+          <label><input type="radio" name="q19" value="e"> Model kurikulum terpusat</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- Soal 20 -->
+      <div class="question" data-correct="e">
+        <div class="q-head">
+          <div class="q-num">20</div>
+          <div class="q-text">
+            <span class="narasi"><strong>Teori:</strong> Menurut Kumaravadivelu (2006), "Language curriculum must be rooted in the social and cultural context of the learners, otherwise it becomes irrelevant and meaningless."</span>
+            Pernyataan ini menekankan bahwa pengembangan kurikulum bahasa Inggris harus memprioritaskan...
+          </div>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q20" value="a"> Penguasaan tata bahasa yang sempurna</label>
+          <label><input type="radio" name="q20" value="b"> Penggunaan teknologi terkini</label>
+          <label><input type="radio" name="q20" value="c"> Standar internasional</label>
+          <label><input type="radio" name="q20" value="d"> Buku teks dari penerbit asing</label>
+          <label><input type="radio" name="q20" value="e"> Konteks sosial dan budaya peserta didik</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- BAGIAN B: ESSAY -->
+    <section class="section">
+      <h2 class="section-title">
+        ✍️ Bagian B: Essay
+        <span class="badge-red">5 soal × 20 poin</span>
+      </h2>
+
+      <div class="essay-item">
+        <div class="q-head">
+          <div class="q-num">1</div>
+          <div class="q-text">
+            <span class="narasi"><strong>Kasus:</strong> Anda adalah guru bahasa Inggris di sebuah SMA di daerah pesisir yang sebagian besar peserta didiknya bercita-cita menjadi nelayan atau bekerja di sektor pariwisata. Namun, ada pula yang ingin melanjutkan ke perguruan tinggi. Sekolah sedang mengembangkan kurikulum bahasa Inggris baru.</span>
+            Analisislah bagaimana Anda akan melakukan analisis kebutuhan (needs analysis) untuk mengembangkan kurikulum bahasa Inggris yang sesuai! Jelaskan langkah-langkah, instrumen yang digunakan, dan bagaimana Anda akan mengakomodasi kebutuhan kedua kelompok peserta didik tersebut!
+          </div>
+        </div>
+        <textarea name="essay1" placeholder="Tuliskan jawaban Anda di sini..."></textarea>
+        <div class="rubric">💡 Rubrik: Langkah analisis kebutuhan (8 poin), instrumen yang digunakan (4 poin), strategi mengakomodasi dua kelompok (8 poin)</div>
+      </div>
+
+      <div class="essay-item">
+        <div class="q-head">
+          <div class="q-num">2</div>
+          <div class="q-text">
+            <span class="narasi"><strong>Teori:</strong> Dalam pengembangan kurikulum, terdapat empat landasan utama: filosofis, psikologis, sosial-budaya, dan ilmiah. Keempat landasan ini saling terkait dan harus dipertimbangkan secara integratif.</span>
+            Sebagai seorang pengembang kurikulum bahasa Inggris di Indonesia, jelaskan bagaimana Anda akan mengintegrasikan keempat landasan tersebut dalam merancang kurikulum yang relevan dengan konteks Indonesia! Berikan contoh konkret untuk masing-masing landasan!
+          </div>
+        </div>
+        <textarea name="essay2" placeholder="Tuliskan jawaban Anda di sini..."></textarea>
+        <div class="rubric">💡 Rubrik: Landasan filosofis (5 poin), psikologis (5 poin), sosial-budaya (5 poin), ilmiah (5 poin)</div>
+      </div>
+
+      <div class="essay-item">
+        <div class="q-head">
+          <div class="q-num">3</div>
+          <div class="q-text">
+            <span class="narasi"><strong>Kasus:</strong> Anda ditugaskan untuk mengembangkan materi ajar bahasa Inggris untuk peserta didik kelas XI SMA dengan tema "Environmental Awareness". Anda ingin mengintegrasikan keempat keterampilan bahasa (listening, speaking, reading, writing) dalam satu unit pembelajaran yang terpadu.</span>
+            Rancanglah sebuah unit pembelajaran (minimal 4 pertemuan) dengan tema tersebut! Jelaskan tujuan pembelajaran, aktivitas untuk masing-masing keterampilan, jenis materi yang digunakan, dan bagaimana Anda akan mengevaluasi pencapaian peserta didik!
+          </div>
+        </div>
+        <textarea name="essay3" placeholder="Tuliskan jawaban Anda di sini..."></textarea>
+        <div class="rubric">💡 Rubrik: Tujuan pembelajaran (4 poin), aktivitas 4 keterampilan (8 poin), jenis materi (4 poin), evaluasi (4 poin)</div>
+      </div>
+
+      <div class="essay-item">
+        <div class="q-head">
+          <div class="q-num">4</div>
+          <div class="q-text">
+            <span class="narasi"><strong>Teori:</strong> Tomlinson (2011) menyatakan bahwa "Materials development is both a science and an art. It should be informed by theory and research but also shaped by the teacher's intuition, experience, and creativity."</span>
+            Analisislah pernyataan Tomlinson tersebut dalam konteks pengembangan materi ajar bahasa Inggris di Indonesia! Bagaimana keseimbangan antara aspek ilmiah (science) dan aspek kreatif (art) dalam pengembangan materi ajar? Berikan contoh bagaimana seorang guru dapat menerapkan kedua aspek tersebut!
+          </div>
+        </div>
+        <textarea name="essay4" placeholder="Tuliskan jawaban Anda di sini..."></textarea>
+        <div class="rubric">💡 Rubrik: Analisis pernyataan (8 poin), keseimbangan science dan art (6 poin), contoh penerapan (6 poin)</div>
+      </div>
+
+      <div class="essay-item">
+        <div class="q-head">
+          <div class="q-num">5</div>
+          <div class="q-text">
+            <span class="narasi"><strong>Kasus:</strong> Di era Kurikulum Merdeka, guru bahasa Inggris diberikan fleksibilitas untuk mengembangkan materi ajar yang kontekstual dan berpusat pada peserta didik. Namun, masih banyak guru yang kesulitan dalam mengembangkan materi sendiri dan cenderung bergantung pada buku teks.</span>
+            Berdasarkan kasus tersebut, analisislah tantangan yang dihadapi guru bahasa Inggris di Indonesia dalam mengembangkan materi ajar di era Kurikulum Merdeka! Berikan rekomendasi strategis untuk mengatasi tantangan tersebut, baik dari sisi guru, sekolah, maupun pemerintah!
+          </div>
+        </div>
+        <textarea name="essay5" placeholder="Tuliskan jawaban Anda di sini..."></textarea>
+        <div class="rubric">💡 Rubrik: Analisis tantangan (8 poin), rekomendasi guru (4 poin), rekomendasi sekolah (4 poin), rekomendasi pemerintah (4 poin)</div>
+      </div>
+    </section>
+
+    <!-- BUTTONS -->
+    <div class="btn-group">
+      <button type="button" class="btn btn-primary" onclick="submitUjian()">✉️ KIRIM JAWABAN & LIHAT HASIL</button>
+      <button type="button" class="btn btn-secondary" onclick="downloadPDF()">📥 UNDUH PDF LENGKAP</button>
+      <button type="button" class="btn btn-tertiary" onclick="downloadTXT()">📄 UNDUH SKOR (TXT)</button>
+      <button type="button" class="btn btn-danger" onclick="resetUjian()">🔄 MULAI ULANG</button>
+    </div>
+
+    <!-- COMPLETION -->
+    <div class="completion" id="completion">
+      <h3>🎉 Ujian Selesai!</h3>
+      <p>Selamat! Anda telah menyelesaikan Ujian Tengah Semester (UTS). Silakan unduh hasil dalam format PDF atau TXT untuk dokumentasi.</p>
+    </div>
+
+  </form>
+
+  <!-- NAVIGATION -->
+  <div class="nav-bottom">
+    <a href="7.html" class="nav-btn">← Kembali ke Bab 7</a>
+    <a href="index.html" class="nav-btn">🏠 Beranda</a>
+    <a href="9.html" class="nav-btn primary">Lanjut ke Bab 9 →</a>
+  </div>
+
+</div>
+
+<footer>
+  <p><strong>Jumatul Hidayah, M.Pd</strong> — Fakultas Tarbiyah · IAIN Curup</p>
+  <p>© 2026 · English Curriculum and Material Development for Indonesian School · Hak Cipta Dilindungi Undang-Undang</p>
+  <p>Email: <a href="mailto:jumatulhidayah@iaincurup.ac.id">jumatulhidayah@iaincurup.ac.id</a></p>
+</footer>
+
+<a href="index.html" class="fab" title="Kembali ke Beranda">🏠</a>
+
+<script>
+  // Set tanggal hari ini otomatis
+  document.getElementById('tanggal').valueAsDate = new Date();
+
+  function submitUjian() {
+    const nama = document.getElementById('nama').value.trim();
+    const nim = document.getElementById('nim').value.trim();
+
+    if (!nama || !nim) {
+      alert('⚠️ Harap isi Nama Lengkap dan NIM terlebih dahulu!');
+      document.getElementById('nama').focus();
+      return;
+    }
+
+    // === Hitung Skor PG (masing-masing 4 poin) ===
+    const questions = document.querySelectorAll('.question');
+    let pgScore = 0;
+    let pgAnswered = 0;
+
+    questions.forEach((q) => {
+      const correct = q.getAttribute('data-correct');
+      const selected = q.querySelector('input[type="radio"]:checked');
+      const feedback = q.querySelector('.feedback');
+
+      if (selected) {
+        pgAnswered++;
+        if (selected.value === correct) {
+          pgScore += 4;
+          feedback.className = 'feedback correct';
+          feedback.innerHTML = '✔ <strong>Benar (+4 poin)</strong>';
+        } else {
+          feedback.className = 'feedback incorrect';
+          feedback.innerHTML = '✘ <strong>Kurang tepat.</strong> Jawaban benar: <strong>' + correct.toUpperCase() + '</strong>';
+        }
+        feedback.style.display = 'block';
+      } else {
+        feedback.className = 'feedback incorrect';
+        feedback.innerHTML = '⚠ <strong>Belum dijawab</strong> (0 poin)';
+        feedback.style.display = 'block';
+      }
+    });
+
+    // === Hitung Skor Essay (masing-masing 20 poin) ===
+    const essays = document.querySelectorAll('.essay-item textarea');
+    let essayScore = 0;
+    const essayDetails = [];
+
+    essays.forEach((ta, idx) => {
+      const wordCount = ta.value.trim().split(/\s+/).filter(w => w.length > 0).length;
+      let score = 0;
+      let评语 = '';
+
+      if (wordCount === 0) {
+        score = 0;评语 = 'Belum dijawab';
+      } else if (wordCount < 30) {
+        score = 6;评语 = 'Jawaban sangat singkat';
+      } else if (wordCount < 80) {
+        score = 12;评语 = 'Jawaban cukup';
+      } else if (wordCount < 150) {
+        score = 16;评语 = 'Jawaban baik';
+      } else {
+        score = 20;评语 = 'Jawaban komprehensif';
+      }
+
+      essayScore += score;
+      essayDetails.push({ no: idx + 1, words: wordCount, score,评语 });
+    });
+
+    // === Update Score Panel ===
+    const finalScore = pgScore + essayScore;
+    document.getElementById('pgScore').textContent = pgScore;
+    document.getElementById('essayScore').textContent = essayScore;
+    document.getElementById('finalScore').textContent = finalScore;
+
+    let status = '', statusColor = '#ffc107';
+    const pct = (finalScore / 180) * 100;
+    if (pct >= 85) { status = '🌟 Istimewa'; statusColor = '#4caf50'; }
+    else if (pct >= 70) { status = '👍 Baik'; statusColor = '#8bc34a'; }
+    else if (pct >= 55) { status = '📖 Cukup'; statusColor = '#ffc107'; }
+    else if (pct >= 40) { status = '💪 Perlu Perbaikan'; statusColor = '#ff9800'; }
+    else { status = '📚 Belajar Lagi'; statusColor = '#f44336'; }
+
+    const statusEl = document.getElementById('statusScore');
+    statusEl.textContent = status;
+    statusEl.style.color = statusColor;
+
+    // Simpan data untuk export
+    window.ujianData = {
+      nama, nim,
+      tanggal: document.getElementById('tanggal').value,
+      fakultas: document.getElementById('fakultas').value,
+      prodi: document.getElementById('prodi').value,
+      semester: document.getElementById('semester').value,
+      kelas: document.getElementById('kelas').value,
+      pgScore, essayScore, finalScore, status, pct,
+      essayDetails,
+      jenis: 'UTS'
+    };
+
+    document.getElementById('completion').style.display = 'block';
+    document.getElementById('completion').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function downloadPDF() {
+    if (!window.ujianData) {
+      alert('⚠️ Silakan klik "KIRIM JAWABAN & LIHAT HASIL" terlebih dahulu!');
+      return;
+    }
+    window.print();
+  }
+
+  function downloadTXT() {
+    if (!window.ujianData) {
+      alert('⚠️ Silakan klik "KIRIM JAWABAN & LIHAT HASIL" terlebih dahulu!');
+      return;
+    }
+    const d = window.ujianData;
+    let txt = '========================================\n';
+    txt += '  UJIAN TENGAH SEMESTER (UTS)\n';
+    txt += '  English Curriculum and Material Development\n';
+    txt += '========================================\n\n';
+    txt += 'IDENTITAS MAHASISWA\n';
+    txt += '-------------------\n';
+    txt += 'Nama     : ' + d.nama + '\n';
+    txt += 'NIM      : ' + d.nim + '\n';
+    txt += 'Tanggal  : ' + d.tanggal + '\n';
+    txt += 'Fakultas : ' + d.fakultas + '\n';
+    txt += 'Prodi    : ' + d.prodi + '\n';
+    txt += 'Semester : ' + d.semester + '\n';
+    txt += 'Kelas    : ' + d.kelas + '\n\n';
+    txt += 'HASIL PENILAIAN\n';
+    txt += '---------------\n';
+    txt += 'Skor PG     : ' + d.pgScore + ' / 80\n';
+    txt += 'Skor Essay  : ' + d.essayScore + ' / 100\n';
+    txt += 'SKOR AKHIR  : ' + d.finalScore + ' / 180\n';
+    txt += 'Persentase  : ' + d.pct.toFixed(1) + '%\n';
+    txt += 'Status      : ' + d.status + '\n\n';
+    txt += 'DETAIL ESSAY\n';
+    txt += '------------\n';
+    d.essayDetails.forEach(e => {
+      txt += 'Essay ' + e.no + ': ' + e.words + ' kata | Skor: ' + e.score + '/20 | ' + e.评语 + '\n';
+    });
+    txt += '\n========================================\n';
+    txt += 'Penulis: Jumatul Hidayah, M.Pd\n';
+    txt += 'Fakultas Tarbiyah IAIN Curup\n';
+    txt += '© 2026\n';
+
+    const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'UTS_' + d.nim + '.txt';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function resetUjian() {
+    if (!confirm('⚠️ Yakin ingin mengulang ujian? Semua jawaban akan dihapus.')) return;
+    document.getElementById('ujianForm').reset();
+    document.getElementById('tanggal').valueAsDate = new Date();
+    document.querySelectorAll('.feedback').forEach(f => f.style.display = 'none');
+    document.getElementById('pgScore').textContent = '0';
+    document.getElementById('essayScore').textContent = '0';
+    document.getElementById('finalScore').textContent = '0';
+    document.getElementById('statusScore').textContent = '—';
+    document.getElementById('statusScore').style.color = '#ffc107';
+    document.getElementById('completion').style.display = 'none';
+    window.ujianData = null;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
